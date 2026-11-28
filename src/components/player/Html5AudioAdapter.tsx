@@ -92,9 +92,13 @@ export const Html5AudioAdapter = forwardRef<
     } catch {}
   };
 
-  // Register this single global <audio> element for iOS Safari Instant Audio Unlock
   useEffect(() => {
-    registerGlobalAudioElement(audioRef.current);
+    const el = audioRef.current;
+    if (el) {
+      el.setAttribute("webkit-playsinline", "true");
+      el.setAttribute("x-webkit-airplay", "allow");
+    }
+    registerGlobalAudioElement(el);
     return () => {
       clearResumeTimers();
       registerGlobalAudioElement(null);

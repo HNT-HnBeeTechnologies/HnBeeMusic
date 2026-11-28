@@ -112,7 +112,6 @@ export function BottomPlayerBar() {
 
   return (
     <>
-      {/* Playback info / SponsorBlock auto-skip toast */}
       <AnimatePresence>
         {playbackNotice && !playbackError && (
           <motion.div
@@ -120,7 +119,7 @@ export function BottomPlayerBar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={SPRING_PHYSICS}
-            className="pointer-events-none fixed bottom-32 left-1/2 z-50 flex max-w-md -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-400/30 bg-zinc-900/90 px-4 py-2 text-xs font-medium text-emerald-200 shadow-2xl shadow-black/60 backdrop-blur-xl md:bottom-28"
+            className="pointer-events-none fixed bottom-[calc(8.25rem+var(--sab))] left-1/2 z-50 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-400/30 bg-zinc-900/90 px-4 py-2 text-xs font-medium text-emerald-200 shadow-2xl shadow-black/60 backdrop-blur-xl sm:max-w-md md:bottom-[calc(7rem+var(--sab))]"
           >
             <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
             <span>{playbackNotice}</span>
@@ -128,7 +127,6 @@ export function BottomPlayerBar() {
         )}
       </AnimatePresence>
 
-      {/* Playback error toast */}
       <AnimatePresence>
         {playbackError && (
           <motion.div
@@ -136,7 +134,7 @@ export function BottomPlayerBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={SPRING_PHYSICS}
-            className="fixed bottom-32 left-1/2 z-50 flex max-w-md -translate-x-1/2 items-center gap-2 rounded-xl border border-rose-500/30 bg-zinc-900/95 px-4 py-2.5 text-xs text-rose-300 shadow-2xl backdrop-blur-xl md:bottom-28"
+            className="fixed bottom-[calc(8.25rem+var(--sab))] left-1/2 z-50 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2 rounded-xl border border-rose-500/30 bg-zinc-900/95 px-4 py-2.5 text-xs text-rose-300 shadow-2xl backdrop-blur-xl sm:max-w-md md:bottom-[calc(7rem+var(--sab))]"
           >
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
             <span>{playbackError}</span>
@@ -144,7 +142,6 @@ export function BottomPlayerBar() {
         )}
       </AnimatePresence>
 
-      {/* MOBILE FLOATING MINI PLAYER (bottom-16) */}
       <AnimatePresence>
         {currentTrack && !isFullPlayerOpen && (
           <motion.div
@@ -158,9 +155,9 @@ export function BottomPlayerBar() {
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") setFullPlayerOpen(true);
             }}
-            className="fixed inset-x-2 bottom-[calc(4.15rem+env(safe-area-inset-bottom))] z-40 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/85 shadow-2xl backdrop-blur-2xl md:hidden"
+            className="fixed bottom-[calc(4.15rem+var(--sab))] left-[max(0.5rem,var(--sal))] right-[max(0.5rem,var(--sar))] z-40 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/88 shadow-2xl backdrop-blur-2xl md:hidden"
           >
-            <div className="flex items-center gap-3 px-3 py-2.5">
+            <div className="flex items-center gap-2.5 px-2.5 py-2 min-[360px]:gap-3 min-[360px]:px-3 min-[360px]:py-2.5">
               <motion.div
                 layoutId="playerArtworkMobile"
                 animate={{ scale: isPlaying ? 1.05 : 1 }}
@@ -220,10 +217,8 @@ export function BottomPlayerBar() {
         )}
       </AnimatePresence>
 
-      {/* DESKTOP FLOATING GLASS PLAYER BAR (fixed bottom-3 inset-x-3 h-[88px] rounded-2xl z-50 grid-cols-3) */}
-      <footer className="fixed inset-x-3 bottom-3 z-50 hidden h-[88px] grid-cols-3 items-center rounded-2xl border border-white/10 bg-zinc-900/60 px-5 shadow-2xl shadow-black/60 backdrop-blur-xl md:grid">
-        {/* Col 1: Track Artwork (scale 1.05 + glow when playing), Marquee Title, Artist & Source Badge */}
-        <div className="flex min-w-0 items-center gap-3.5 pr-4">
+      <footer className="fixed bottom-[max(0.75rem,var(--sab))] left-[max(0.75rem,var(--sal))] right-[max(0.75rem,var(--sar))] z-50 hidden h-[88px] items-center rounded-2xl border border-white/10 bg-zinc-900/65 px-3.5 shadow-2xl shadow-black/60 backdrop-blur-xl md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(220px,1.15fr)_minmax(0,0.85fr)] lg:grid-cols-3 lg:px-5">
+        <div className="flex min-w-0 items-center gap-2.5 pr-2 lg:gap-3.5 lg:pr-4">
           {currentTrack ? (
             <>
               <motion.div
@@ -239,7 +234,7 @@ export function BottomPlayerBar() {
                 <TrackThumbnail
                   src={currentTrack.thumbnail}
                   alt={currentTrack.title}
-                  className="h-14 w-14 rounded-xl"
+                  className="h-11 w-11 rounded-xl lg:h-14 lg:w-14"
                 />
               </motion.div>
 
@@ -257,12 +252,14 @@ export function BottomPlayerBar() {
                   <ArtistLink
                     name={currentTrack.artist}
                     source={currentTrack.source}
-                    className="text-xs text-zinc-400"
+                    className="truncate text-xs text-zinc-400"
                   />
-                  <SourceBadge
-                    source={currentTrack.source}
-                    resolvedSource={currentTrack.resolvedSource}
-                  />
+                  <span className="hidden shrink-0 xl:inline-flex">
+                    <SourceBadge
+                      source={currentTrack.source}
+                      resolvedSource={currentTrack.resolvedSource}
+                    />
+                  </span>
                 </div>
               </div>
 
@@ -271,7 +268,7 @@ export function BottomPlayerBar() {
                 {...BUTTON_MOTION}
                 onClick={() => toggleLikeTrack(currentTrack)}
                 aria-label={isLiked ? "Bỏ thích" : "Thích bài hát"}
-                className={`rounded-lg p-2 transition-colors ${
+                className={`shrink-0 rounded-lg p-2 transition-colors ${
                   isLiked
                     ? "text-emerald-400 hover:bg-emerald-500/10"
                     : "text-zinc-500 hover:bg-white/10 hover:text-white"
@@ -280,8 +277,7 @@ export function BottomPlayerBar() {
                 <Heart className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`} />
               </motion.button>
 
-              {/* Quick Add Current Track to Playlist */}
-              <div className="relative">
+              <div className="relative hidden lg:block">
                 <motion.button
                   type="button"
                   {...BUTTON_MOTION}
@@ -366,9 +362,8 @@ export function BottomPlayerBar() {
           )}
         </div>
 
-        {/* Col 2: Controls (Prominent White Play/Pause) + Source-Colored SeekBar */}
         <div className="flex flex-col items-center justify-center gap-1.5">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2.5 lg:gap-4">
             <motion.button
               type="button"
               {...BUTTON_MOTION}
@@ -456,8 +451,7 @@ export function BottomPlayerBar() {
           </div>
         </div>
 
-        {/* Col 3: Audio Only Mode, Lyrics Panel, Queue Drawer, Volume Slider, Expand */}
-        <div className="flex items-center justify-end gap-2.5 pl-4">
+        <div className="flex items-center justify-end gap-1.5 pl-2 lg:gap-2.5 lg:pl-4">
           <motion.button
             type="button"
             {...BUTTON_MOTION}
@@ -538,7 +532,7 @@ export function BottomPlayerBar() {
                 <Volume2 className="h-4 w-4" />
               )}
             </motion.button>
-            <div className="relative flex h-5 w-24 items-center">
+            <div className="relative hidden h-5 w-20 items-center lg:flex xl:w-24">
               <div className="h-1 w-full overflow-hidden rounded-full bg-white/15">
                 <div
                   className="h-full w-full origin-left rounded-full bg-white"

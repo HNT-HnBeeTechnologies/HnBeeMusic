@@ -82,7 +82,7 @@ export function TrackRow({ track, index, contextQueue }: TrackRowProps) {
           playTrack(track, contextQueue);
         }
       }}
-      className={`group relative flex cursor-pointer items-center gap-3.5 rounded-xl border px-3.5 py-2.5 transition-colors ${
+      className={`group relative flex cursor-pointer items-center gap-2 rounded-xl border px-2 py-2 transition-colors min-[360px]:gap-3 min-[360px]:px-3 sm:gap-3.5 sm:px-3.5 sm:py-2.5 ${
         isCurrent
           ? "border-white/15 bg-white/[0.07] shadow-lg shadow-black/30 backdrop-blur-md"
           : "border-transparent bg-transparent hover:border-white/[0.06] hover:bg-white/5"
@@ -166,10 +166,10 @@ export function TrackRow({ track, index, contextQueue }: TrackRowProps) {
           {...BUTTON_MOTION}
           onClick={() => toggleLikeTrack(track)}
           aria-label={isLiked ? "Bỏ thích" : "Thích bài hát"}
-          className={`rounded-lg p-1.5 transition-colors ${
+          className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8 ${
             isLiked
               ? "text-emerald-400 hover:bg-emerald-500/10"
-              : "text-zinc-500 opacity-70 hover:bg-white/10 hover:text-white group-hover:opacity-100"
+              : "text-zinc-500 opacity-75 hover:bg-white/10 hover:text-white group-hover:opacity-100"
           }`}
         >
           <Heart className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`} />
@@ -181,10 +181,10 @@ export function TrackRow({ track, index, contextQueue }: TrackRowProps) {
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Thêm vào Playlist"
           title="Thêm vào Playlist"
-          className={`rounded-lg p-1.5 transition-colors ${
+          className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8 ${
             menuOpen
               ? "bg-white/15 text-white"
-              : "text-zinc-500 opacity-70 hover:bg-white/10 hover:text-white group-hover:opacity-100"
+              : "text-zinc-500 opacity-75 hover:bg-white/10 hover:text-white group-hover:opacity-100"
           }`}
         >
           <FolderPlus className="h-4 w-4" />
@@ -196,7 +196,7 @@ export function TrackRow({ track, index, contextQueue }: TrackRowProps) {
           onClick={() => addToQueue(track)}
           aria-label="Thêm vào hàng đợi"
           title="Thêm vào hàng đợi"
-          className="rounded-lg p-1.5 text-zinc-500 opacity-70 transition-colors hover:bg-white/10 hover:text-white group-hover:opacity-100"
+          className="hidden h-9 w-9 items-center justify-center rounded-lg text-zinc-500 opacity-75 transition-colors hover:bg-white/10 hover:text-white group-hover:opacity-100 min-[360px]:flex sm:h-8 sm:w-8"
         >
           <ListPlus className="h-4 w-4" />
         </motion.button>
@@ -267,8 +267,7 @@ export function TrackRow({ track, index, contextQueue }: TrackRowProps) {
         )}
       </div>
 
-      {/* Duration with tabular-nums */}
-      <span className="w-11 shrink-0 text-right font-mono text-xs tabular-nums text-zinc-500">
+      <span className="hidden w-11 shrink-0 text-right font-mono text-xs tabular-nums text-zinc-500 min-[340px]:inline">
         {track.duration > 0 ? formatDuration(track.duration) : "--:--"}
       </span>
     </motion.div>

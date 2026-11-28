@@ -93,7 +93,7 @@ export function AboutModal() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="about-hnbee-title"
-            className="relative z-10 flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/90 shadow-2xl shadow-black/80 backdrop-blur-2xl"
+            className="hnbee-modal-max-h relative z-10 flex w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/90 shadow-2xl shadow-black/80 backdrop-blur-2xl"
           >
             {/* Subtle Ambient Top Glow */}
             <div
@@ -122,8 +122,7 @@ export function AboutModal() {
               </motion.button>
             </div>
 
-            {/* Scrollable Body */}
-            <div className="relative space-y-6 overflow-y-auto px-6 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            <div className="hnbee-scroll-touch relative space-y-6 overflow-y-auto px-5 py-5 pb-[max(1.5rem,var(--sab))] sm:px-6 sm:py-6">
               {/* Part 1: Brand Story & Mission */}
               <section className="space-y-3">
                 <h2

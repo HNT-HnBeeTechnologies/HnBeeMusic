@@ -26,7 +26,7 @@ export function QueueDrawer() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end">
+        <div className="fixed inset-0 z-[9998] flex justify-end">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -41,9 +41,9 @@ export function QueueDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.36, ease: DRAWER_EASE }}
-            className="relative z-10 flex h-full w-full max-w-sm flex-col border-l border-white/10 bg-zinc-900/75 pb-28 shadow-2xl backdrop-blur-xl"
+            className="hnbee-full-viewport hnbee-overlay-shell relative z-10 flex w-full max-w-sm flex-col border-l border-white/10 bg-zinc-900/90 pb-[calc(6.5rem+var(--sab))] pr-[var(--sar)] shadow-2xl backdrop-blur-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3.5 pl-5 pr-4 pt-[max(1rem,var(--sat))]">
               <div>
                 <h2 className="text-sm font-semibold text-white">
                   Danh sách phát
@@ -58,7 +58,7 @@ export function QueueDrawer() {
                     type="button"
                     {...BUTTON_MOTION}
                     onClick={clearQueue}
-                    className="rounded-lg px-2.5 py-1.5 text-xs text-zinc-400 hover:bg-white/10 hover:text-white"
+                    className="flex min-h-[40px] items-center rounded-xl px-3 text-xs text-zinc-300 hover:bg-white/10 hover:text-white"
                   >
                     Xóa chờ
                   </motion.button>
@@ -68,14 +68,14 @@ export function QueueDrawer() {
                   {...BUTTON_MOTION}
                   onClick={() => setQueueOpen(false)}
                   aria-label="Đóng danh sách phát"
-                  className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-zinc-200 hover:bg-white/20 hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </motion.button>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3">
+            <div className="hnbee-scroll-touch flex-1 overflow-y-auto p-3">
               {queue.length === 0 ? (
                 <div className="flex h-48 flex-col items-center justify-center text-center text-xs text-zinc-500">
                   <p>Hàng đợi đang trống.</p>
@@ -144,7 +144,7 @@ export function QueueDrawer() {
                               removeFromQueue(idx);
                             }}
                             aria-label="Xóa khỏi hàng đợi"
-                            className="rounded-lg p-1.5 text-zinc-500 opacity-0 transition-opacity hover:bg-white/10 hover:text-rose-400 group-hover:opacity-100"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 opacity-75 transition-opacity hover:bg-white/10 hover:text-rose-400 sm:opacity-0 sm:group-hover:opacity-100"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </motion.button>

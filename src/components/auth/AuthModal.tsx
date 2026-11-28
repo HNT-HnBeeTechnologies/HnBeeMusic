@@ -172,17 +172,15 @@ export function AuthModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={SPRING_PHYSICS}
-            className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/80 shadow-2xl shadow-black/70 backdrop-blur-2xl"
+            className="hnbee-modal-max-h hnbee-scroll-touch relative z-10 flex w-full max-w-md flex-col overflow-y-auto rounded-3xl border border-white/10 bg-zinc-900/85 shadow-2xl shadow-black/70 backdrop-blur-2xl"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-zinc-900/90 px-5 py-3.5 backdrop-blur-xl sm:px-6 sm:py-4">
               <div className="flex items-center gap-3">
                 <BrandLogo variant="compact" />
                 <div className="space-y-1">
                   <h2 className="text-sm font-semibold text-white">
                     {user ? "Tài khoản HnBee Music" : "Đăng nhập nhanh"}
                   </h2>
-                  {/* Server Cloud Sync Badge */}
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
                     <Cloud className="h-3 w-3" />
                     {syncStatus === "syncing"
@@ -199,7 +197,7 @@ export function AuthModal() {
                 {...BUTTON_MOTION}
                 onClick={() => setAuthModalOpen(false)}
                 aria-label="Đóng"
-                className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </motion.button>

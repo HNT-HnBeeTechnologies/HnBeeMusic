@@ -97,7 +97,9 @@ export function UrlResolverBar() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="Dán link Spotify, YouTube, SoundCloud, Zing MP3, NhacCuaTui, Apple Music hoặc Audius..."
-            className="w-full rounded-xl border border-white/10 bg-black/40 py-2.5 pl-10 pr-28 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-white/25 focus:outline-none"
+            className={`w-full rounded-xl border border-white/10 bg-black/40 py-2.5 pl-10 text-base text-zinc-100 placeholder:text-zinc-500 focus:border-white/25 focus:outline-none sm:text-sm ${
+              detectedSource ? "pr-28" : "pr-3.5"
+            }`}
           />
           {detectedSource && (
             <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -109,7 +111,7 @@ export function UrlResolverBar() {
           type="submit"
           {...BUTTON_MOTION}
           disabled={loading || !url.trim()}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-md transition-opacity hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-md transition-opacity hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {loading ? (
             <>

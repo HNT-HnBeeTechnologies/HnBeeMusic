@@ -96,12 +96,11 @@ export function Sidebar() {
 
   return (
     <>
-      {/* MOBILE TOP GLASS HEADER (Dynamic Island / Notch safe-area aware) */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#A8B2C1]/15 bg-[#0B0D12]/85 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] backdrop-blur-xl md:hidden">
-        <Link href="/" aria-label="HnBee Music Home">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-1.5 border-b border-[#A8B2C1]/15 bg-[#0B0D12]/88 pb-2.5 pl-[max(0.625rem,var(--sal))] pr-[max(0.625rem,var(--sar))] pt-[max(0.625rem,var(--sat))] backdrop-blur-xl sm:px-4 md:hidden">
+        <Link href="/" aria-label="HnBee Music Home" className="min-w-0 shrink">
           <BrandLogo variant="compact" />
         </Link>
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1 min-[360px]:gap-1.5">
           <RegionSelector compact />
           <motion.button
             type="button"
@@ -109,7 +108,7 @@ export function Sidebar() {
             onClick={() => setAboutOpen(true)}
             aria-label="Giới thiệu HnBee Music"
             title="Giới thiệu HnBee Music"
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/70 text-zinc-300"
+            className="hidden h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/70 text-zinc-300 min-[340px]:flex"
           >
             <Info className="h-4 w-4" />
           </motion.button>
@@ -118,7 +117,7 @@ export function Sidebar() {
             {...BUTTON_MOTION}
             onClick={() => setSettingsOpen(true)}
             aria-label="API Settings (BYOK)"
-            className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/70 text-zinc-300"
+            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/70 text-zinc-300 min-[360px]:h-11 min-[360px]:w-11"
           >
             <Settings className="h-4 w-4" />
             {hasCustomKeys && (
@@ -130,7 +129,7 @@ export function Sidebar() {
             {...BUTTON_MOTION}
             onClick={() => setAuthModalOpen(true)}
             aria-label="Tài khoản & Đồng bộ Server"
-            className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/70 text-zinc-300"
+            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-zinc-900/70 text-zinc-300 min-[360px]:h-11 min-[360px]:w-11"
           >
             {user ? (
               user.avatarUrl ? (
@@ -155,8 +154,7 @@ export function Sidebar() {
         </div>
       </header>
 
-      {/* DESKTOP FLOATING GLASS SIDEBAR (w-64 m-2 rounded-2xl) */}
-      <aside className="hnbee-desktop-sidebar fixed bottom-28 left-0 top-0 z-30 m-2 hidden w-64 flex-col rounded-2xl border border-white/10 bg-zinc-900/60 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl md:flex">
+      <aside className="hnbee-desktop-sidebar fixed bottom-[calc(6.75rem+var(--sab))] left-[var(--sal)] top-[var(--sat)] z-30 m-2 hidden w-56 flex-col rounded-2xl border border-white/10 bg-zinc-900/60 p-3.5 shadow-2xl shadow-black/40 backdrop-blur-xl md:flex lg:w-64 lg:p-4">
         {/* Brand Logo + API Settings Gear */}
         <div className="mb-4 flex items-center justify-between px-1">
           <Link href="/" aria-label="HnBee Music Home" className="inline-flex">
@@ -430,8 +428,7 @@ export function Sidebar() {
         </div>
       </aside>
 
-      {/* MOBILE 4-TAB iOS HIG BOTTOM TAB BAR (Home Indicator safe-area aware) */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-white/10 bg-zinc-950/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-white/10 bg-zinc-950/92 pb-[var(--sab)] pl-[var(--sal)] pr-[var(--sar)] backdrop-blur-2xl md:hidden">
         {MOBILE_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active =
@@ -442,12 +439,12 @@ export function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors ${
+              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium transition-colors ${
                 active ? "text-emerald-400" : "text-zinc-500 hover:text-zinc-200"
               }`}
             >
               <Icon className="h-5 w-5" />
-              <span>{item.label}</span>
+              <span className="truncate">{item.label}</span>
             </Link>
           );
         })}

@@ -49,7 +49,7 @@ export function IOSInstallBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={SPRING_PHYSICS}
-          className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-3 rounded-2xl border border-emerald-400/25 bg-zinc-900/95 px-3.5 py-2.5 shadow-2xl shadow-black/70 backdrop-blur-2xl md:hidden"
+          className="fixed bottom-[calc(4.75rem+var(--sab))] left-[max(0.75rem,var(--sal))] right-[max(0.75rem,var(--sar))] z-40 flex items-center gap-3 rounded-2xl border border-emerald-400/25 bg-zinc-900/95 px-3.5 py-2.5 shadow-2xl shadow-black/70 backdrop-blur-2xl md:hidden"
         >
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
             <Share className="h-4 w-4" />

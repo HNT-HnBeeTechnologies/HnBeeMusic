@@ -40,8 +40,8 @@ export function SeekBar({
         </span>
       )}
 
-      <div className="group relative flex h-5 flex-1 items-center">
-        <div className="h-1 w-full overflow-hidden rounded-full bg-white/15 transition-[transform] duration-150 group-hover:scale-y-150">
+      <div className="group relative flex h-9 flex-1 items-center sm:h-6">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15 transition-[transform] duration-150 sm:h-1 sm:group-hover:scale-y-150">
           <div
             className={`h-full w-full origin-left rounded-full transition-colors duration-300 ${theme.barClass}`}
             style={{ transform: `scaleX(${ratio})` }}
@@ -68,13 +68,19 @@ export function SeekBar({
               setDraggingValue(null);
             }
           }}
+          onPointerUp={() => {
+            if (draggingValue !== null) {
+              onSeek(draggingValue);
+              setDraggingValue(null);
+            }
+          }}
           onKeyUp={() => {
             if (draggingValue !== null) {
               onSeek(draggingValue);
               setDraggingValue(null);
             }
           }}
-          className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+          className="absolute inset-0 h-full w-full cursor-pointer touch-none opacity-0 disabled:cursor-not-allowed"
         />
       </div>
 

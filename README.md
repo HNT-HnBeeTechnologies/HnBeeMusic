@@ -37,7 +37,7 @@
 - **Crossfade & Smart Gapless Preload:** Tùy chỉnh chuyển bài mượt `0s–8s`, tự động tải trước bài hát kế tiếp, cơ chế **Single Active Engine** triệt tiêu chồng âm và **SponsorBlock** tự động bỏ qua đoạn quảng cáo/intro trong MV YouTube.
 - **Synced Lyrics thời gian thực (Karaoke Mode):** Đồng bộ từng câu theo thời gian thực qua **LRCLIB** và lời đồng bộ `.lrc` gốc từ **Zing MP3 / NhacCuaTui**, chạm vào từng dòng lời để tua tức thì.
 - **OAuth Cloud Sync & BYOK:** Đăng nhập bằng **Google / Facebook** để đồng bộ tự động Playlist cá nhân, Bài hát đã thích và Nghệ sĩ theo dõi giữa máy tính & điện thoại; hỗ trợ **BYOK (Bring Your Own Key)** ngay trên giao diện Settings.
-- **Trải nghiệm Gốc trên Windows & Di động:** Bản **Windows Desktop (`.exe`)** có Frameless Dark TitleBar, System Tray chạy nền, Taskbar Thumbnail Controls (`Bài trước`, `Phát/Tạm dừng`, `Bài tiếp`), phím Media vật lý & OAuth Deep Link (`hnbeemusic://`); bản **iOS / Android PWA** tối ưu phát nhạc nền tắt màn hình & Dynamic Island.
+- **Trải nghiệm Đa thiết bị (PC, Mobile, Tablet, Foldable & iOS):** Bản **Windows Desktop (`.exe`)** có Frameless Dark TitleBar, System Tray chạy nền, Taskbar Thumbnail Controls (`Bài trước`, `Phát/Tạm dừng`, `Bài tiếp`), phím Media vật lý & OAuth Deep Link (`hnbeemusic://`); giao diện web & PWA hỗ trợ toàn diện từ **iOS cũ đến mới nhất** (fallback `100vh`/`100svh`/`100dvh`, vùng an toàn 4 cạnh Dynamic Island/Home Bar), **điện thoại gập / màn hình kép** (`280px–900px+`), **iPad / Android Tablet** (dọc & ngang) và **Desktop rộng**.
 
 ---
 
@@ -148,11 +148,11 @@ Xem thêm hướng dẫn chi tiết tại [CONTRIBUTING.md](./CONTRIBUTING.md), 
 
 ## Hệ Sinh Thái HNG, Tác Giả & Bản Quyền (HNG Ecosystem & License)
 
-**HnBeeMusic — Powered by HNT & HNM** là sản phẩm âm nhạc đa nền tảng đồng vận hành trong hệ sinh thái **HNG — Hyper Next Generation Group**:
+**HnBeeMusic** — Powered by HNT & HNM là sản phẩm thuộc hệ sinh thái [HNG — Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/):
 
-- **Tập đoàn chủ quản:** **HNG — Hyper Next Generation Group** ([`hng.vn`](https://hng.vn))
-- **Công nghệ & Hạ tầng (`HNT`):** **Hyper Next Technologies** ([`tech.hng.vn`](https://tech.hng.vn)) — Kiến trúc Streaming, Audio Proxy & Ứng dụng Windows Desktop
-- **Âm nhạc & Nội dung (`HNM`):** **Hyper Next Media** ([`media.hng.vn`](https://media.hng.vn)) — Trải nghiệm nghe nhạc & nội dung đa nền tảng ([`music.hng.vn`](https://music.hng.vn))
-- **Tác giả:** **Nguyễn Ngọc Hà Nguyên** — `@_hnguynbee.hng_` ([HnguynbeeIT](https://github.com/HnguynbeeIT)) &bull; [Portfolio](https://hanguynbeeit-portfolio.vercel.app)
-- **Hỗ trợ & Liên hệ kỹ thuật:** [`dev@hng.vn`](mailto:dev@hng.vn) &bull; [`support.hnt@hng.vn`](mailto:support.hnt@hng.vn)
-- **Giấy phép:** Phát hành dưới giấy phép **[MIT License](./LICENSE)** &copy; 2026 **Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)**.
+- **Tập đoàn chủ quản:** [HNG — Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/)
+- **Công nghệ & Hạ tầng (HNT):** [Hyper Next Technologies](https://hng-hypernextgenerationgroup.vercel.app/) — Kiến trúc hệ thống, phát triển phần mềm & giải pháp công nghệ
+- **Âm nhạc & Nội dung (HNM):** [Hyper Next Media](https://hng-hypernextgenerationgroup.vercel.app/) — Sản xuất âm nhạc, truyền thông & nội dung số đa nền tảng
+- **Tác giả:** Nguyễn Ngọc Hà Nguyên — `@_hnguynbee.hng_` ([HnguynbeeIT](https://github.com/HnguynbeeIT)) • [Portfolio](https://hanguynbeeit-portfolio.vercel.app/)
+- **Hỗ trợ & Liên hệ kỹ thuật:** `hnguynbee.hng@gmail.com` • `hnbeestudio@gmail.com`
+- **Giấy phép:** Phát hành dưới giấy phép [MIT License](./LICENSE) © 2026 Nguyễn Ngọc Hà Nguyên — [HNG (Hyper Next Generation Group)](https://hng-hypernextgenerationgroup.vercel.app/).

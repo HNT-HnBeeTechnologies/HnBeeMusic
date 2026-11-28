@@ -19,6 +19,25 @@
     --hng-cyan: #00E5FF;
     --hng-violet: #8B5CF6;
     --hng-silver: #A8B2C1;
+    --hnbee-vh: 100vh;
+    --hnbee-vw: 100vw;
+    --sat: constant(safe-area-inset-top);
+    --sab: constant(safe-area-inset-bottom);
+    --sal: constant(safe-area-inset-left);
+    --sar: constant(safe-area-inset-right);
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+
+  html {
+    height: 100%;
+    height: -webkit-fill-available;
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   html,
@@ -31,6 +50,15 @@
     overscroll-behavior-y: none;
   }
 
+  body {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
   h1,
   h2,
   h3,
@@ -39,13 +67,28 @@
   }
 
   button,
-  a {
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="tab"],
+  [role="slider"] {
     touch-action: manipulation;
   }
 
   button {
     caret-color: transparent;
     user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   ::-webkit-scrollbar {
@@ -67,7 +110,33 @@
   }
 }
 
-/* Smooth GPU-accelerated marquee for long track titles in Floating Player Bar */
+.hnbee-app-height {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: 100svh;
+  min-height: 100dvh;
+  min-height: var(--hnbee-vh, 100vh);
+}
+
+.hnbee-full-viewport {
+  height: 100vh;
+  height: -webkit-fill-available;
+  height: 100svh;
+  height: 100dvh;
+  height: var(--hnbee-vh, 100vh);
+}
+
+.hnbee-modal-max-h {
+  max-height: 90vh;
+  max-height: 90svh;
+  max-height: 90dvh;
+  max-height: min(90vh, calc(var(--hnbee-vh, 100vh) - 24px));
+}
+
+.hnbee-scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
 @keyframes marquee-scroll {
   0%, 15% {
     transform: translateX(0%);
@@ -87,19 +156,19 @@
   animation-play-state: paused;
 }
 
-/* Hide scrollbars cleanly on mobile horizontal carousels & filter bars */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Electron Frameless Windows/macOS TitleBar Drag & No-Drag Regions */
 .electron-drag {
   -webkit-app-region: drag;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 .electron-no-drag,
@@ -118,5 +187,9 @@ html.hnbee-electron .hnbee-desktop-sidebar {
 }
 
 html.hnbee-electron .hnbee-main-viewport {
+  padding-top: 36px;
+}
+
+html.hnbee-electron .hnbee-overlay-shell {
   padding-top: 36px;
 }

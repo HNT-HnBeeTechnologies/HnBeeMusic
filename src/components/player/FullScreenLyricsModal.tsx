@@ -144,7 +144,7 @@ export function FullScreenLyricsModal() {
           role="dialog"
           aria-modal="true"
           aria-label="Lời bài hát Karaoke toàn màn hình"
-          className="fixed inset-0 z-[9999] flex flex-col bg-[#09090b]/96 backdrop-blur-3xl"
+          className="hnbee-full-viewport hnbee-overlay-shell fixed inset-0 z-[9999] flex flex-col bg-[#09090b]/96 backdrop-blur-3xl"
         >
           {/* Dynamic Ambient Cover Backdrop */}
           {currentTrack.thumbnail && (
@@ -155,11 +155,10 @@ export function FullScreenLyricsModal() {
             />
           )}
 
-          {/* Fixed Safe-Area Top Bar (Dynamic Island / Notch safe + Swipe Down + 48x48px Close button) */}
           <div
             onTouchStart={handleHeaderTouchStart}
             onTouchEnd={handleHeaderTouchEnd}
-            className="pointer-events-auto sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/80 px-4 pb-3 pt-[max(env(safe-area-inset-top),16px)] backdrop-blur-xl sm:px-8"
+            className="pointer-events-auto sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/85 pb-3 pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-[max(var(--sat),16px)] backdrop-blur-xl sm:px-8"
           >
             <div
               aria-hidden="true"
@@ -330,7 +329,6 @@ export function FullScreenLyricsModal() {
               </div>
             </div>
 
-            {/* Right Column: Karaoke Lyrics Stream */}
             <div className="relative flex min-h-0 flex-col lg:col-span-8">
               <div
                 onWheel={() => {
@@ -339,7 +337,7 @@ export function FullScreenLyricsModal() {
                 onTouchMove={() => {
                   if (lyrics?.synced?.length) setUserScrolling(true);
                 }}
-                className="flex-1 overflow-y-auto px-2 py-8 sm:px-6"
+                className="hnbee-scroll-touch flex-1 overflow-y-auto px-2 py-6 sm:px-6 sm:py-8"
               >
                 {loading ? (
                   <div className="space-y-6 animate-pulse">
@@ -426,6 +424,57 @@ export function FullScreenLyricsModal() {
                   </motion.button>
                 )}
               </AnimatePresence>
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 bg-[#09090b]/88 pb-[max(0.875rem,var(--sab))] pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-3 backdrop-blur-xl lg:hidden">
+            <div className="mx-auto flex w-full max-w-lg flex-col gap-2">
+              <PlayerSeekBar source={currentTrack.source} onSeek={seekTo} />
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-white">
+                    {currentTrack.title}
+                  </p>
+                  <p className="truncate text-[11px] text-zinc-400">
+                    {currentTrack.artist}
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <motion.button
+                    type="button"
+                    {...BUTTON_MOTION}
+                    onClick={playPrev}
+                    aria-label="Bài trước"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-zinc-300 hover:bg-white/10 hover:text-white"
+                  >
+                    <SkipBack className="h-5 w-5 fill-current" />
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    {...BUTTON_MOTION}
+                    onClick={togglePlay}
+                    aria-label={isPlaying ? "Tạm dừng" : "Phát"}
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-zinc-950 shadow-lg"
+                  >
+                    {isLoading ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : isPlaying ? (
+                      <Pause className="h-5 w-5 fill-zinc-950" />
+                    ) : (
+                      <Play className="h-5 w-5 translate-x-[1px] fill-zinc-950" />
+                    )}
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    {...BUTTON_MOTION}
+                    onClick={() => playNext(false)}
+                    aria-label="Bài tiếp theo"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-zinc-300 hover:bg-white/10 hover:text-white"
+                  >
+                    <SkipForward className="h-5 w-5 fill-current" />
+                  </motion.button>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>

@@ -161,7 +161,7 @@ export function LyricsPanel() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.36, ease: DRAWER_EASE }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col overflow-hidden border-l border-white/10 bg-zinc-950/92 pb-[max(7rem,env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-3xl"
+            className="hnbee-full-viewport hnbee-overlay-shell relative z-10 flex w-full max-w-md flex-col overflow-hidden border-l border-white/10 bg-zinc-950/94 pb-[calc(6.5rem+var(--sab))] pr-[var(--sar)] shadow-2xl backdrop-blur-3xl"
           >
             {/* Dynamic cover-tinted glow behind drawer */}
             {currentTrack?.thumbnail && (
@@ -172,11 +172,10 @@ export function LyricsPanel() {
               />
             )}
 
-            {/* Sticky Safe-Area Header (iOS Dynamic Island / Notch safe + Swipe Down to close + 48x48px Close button) */}
             <div
               onTouchStart={handleHeaderTouchStart}
               onTouchEnd={handleHeaderTouchEnd}
-              className="pointer-events-auto sticky top-0 z-30 border-b border-white/10 bg-zinc-950/80 px-4 pb-3 pt-[max(env(safe-area-inset-top),16px)] backdrop-blur-xl sm:px-5"
+              className="pointer-events-auto sticky top-0 z-30 border-b border-white/10 bg-zinc-950/85 pb-3 pl-[max(1rem,var(--sal))] pr-4 pt-[max(var(--sat),16px)] backdrop-blur-xl sm:px-5"
             >
               {/* Mobile Swipe-Down Grabber Pill */}
               <div
@@ -278,7 +277,6 @@ export function LyricsPanel() {
               </div>
             )}
 
-            {/* Scrollable Lyrics Viewport */}
             <div
               onWheel={() => {
                 if (lyrics?.synced?.length) setUserScrolling(true);
@@ -286,7 +284,7 @@ export function LyricsPanel() {
               onTouchMove={() => {
                 if (lyrics?.synced?.length) setUserScrolling(true);
               }}
-              className="relative flex-1 overflow-y-auto px-6 py-6"
+              className="hnbee-scroll-touch relative flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6"
             >
               {!currentTrack ? (
                 <div className="flex h-60 flex-col items-center justify-center text-center text-xs text-zinc-500">

@@ -346,8 +346,7 @@ export function HomeCatalogClient({
           </div>
         </div>
 
-        {/* Quick Access Grid */}
-        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
+        <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 lg:grid-cols-3 md:gap-3">
           {/* Tile 1: Liked Songs */}
           <div
             onClick={() =>
@@ -788,7 +787,7 @@ export function HomeCatalogClient({
                     setSearchFocused(true);
                   }}
                   placeholder="Tìm bài hát, nghệ sĩ..."
-                  className="w-full rounded-full border border-white/10 bg-zinc-900/60 py-2.5 pl-10 pr-9 text-xs text-white placeholder:text-zinc-500 backdrop-blur-xl focus:border-white/25 focus:outline-none"
+                  className="w-full rounded-full border border-white/10 bg-zinc-900/60 py-2.5 pl-10 pr-9 text-base text-white placeholder:text-zinc-500 backdrop-blur-xl focus:border-white/25 focus:outline-none sm:text-xs"
                 />
                 {searchQuery && (
                   <button
@@ -939,7 +938,7 @@ export function HomeCatalogClient({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
               {liveArtists.map((artist) => (
                 <ArtistCard key={artist.id} artist={artist} variant="grid" />
               ))}

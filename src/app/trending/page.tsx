@@ -74,8 +74,7 @@ export default function TrendingPage() {
         <RegionSelector />
       </header>
 
-      {/* Featured Playlist Cards */}
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CURATED_PLAYLISTS.map((pl) => {
           const plTracks = pl.trackIds
             .map((id) => FALLBACK_CATALOG.find((t) => t.id === id))

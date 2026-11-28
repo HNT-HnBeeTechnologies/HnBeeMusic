@@ -138,10 +138,9 @@ export function CreatePlaylistModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={SPRING_PHYSICS}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/90 shadow-2xl shadow-black/70 backdrop-blur-2xl"
+            className="hnbee-modal-max-h relative z-10 flex w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/90 shadow-2xl shadow-black/70 backdrop-blur-2xl"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 sm:px-6 sm:py-4">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
                   <FolderPlus className="h-4 w-4" />
@@ -161,13 +160,16 @@ export function CreatePlaylistModal() {
                 {...BUTTON_MOTION}
                 onClick={closeCreateModal}
                 aria-label="Đóng"
-                className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </motion.button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4 p-6">
+            <form
+              onSubmit={handleSubmit}
+              className="hnbee-scroll-touch space-y-4 overflow-y-auto p-5 pb-[max(1.25rem,var(--sab))] sm:p-6"
+            >
               {/* Cover Preview + Basic Info */}
               <div className="flex items-start gap-4">
                 <PlaylistCover

@@ -180,8 +180,7 @@ export function SearchClient() {
   return (
     <div className="space-y-6">
       <div className="space-y-3">
-        {/* Search Input + Instant Artist Dropdown + Region Selector */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div ref={searchBoxRef} className="relative flex-1">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <input
@@ -193,7 +192,7 @@ export function SearchClient() {
                 setDropdownOpen(true);
               }}
               placeholder="Tìm bài hát, nghệ sĩ hoặc dán link Spotify Artist / YouTube @handle..."
-              className="w-full rounded-2xl border border-white/10 bg-zinc-900/60 py-3.5 pl-11 pr-10 text-sm text-white placeholder:text-zinc-500 backdrop-blur-xl focus:border-white/25 focus:outline-none"
+              className="w-full rounded-2xl border border-white/10 bg-zinc-900/60 py-3 pl-11 pr-10 text-base text-white placeholder:text-zinc-500 backdrop-blur-xl focus:border-white/25 focus:outline-none sm:py-3.5 sm:text-sm"
             />
             {query && (
               <button
@@ -361,7 +360,7 @@ export function SearchClient() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
             {artists.map((artist) => (
               <ArtistCard key={artist.id} artist={artist} variant="grid" />
             ))}
