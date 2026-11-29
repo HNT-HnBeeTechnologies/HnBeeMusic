@@ -81,6 +81,39 @@ export function BottomPlayerBar() {
 
   const [playlistMenuOpen, setPlaylistMenuOpen] = useState(false);
   const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const miniTouchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const miniSwipedRef = useRef(false);
+
+  const handleMiniTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    miniSwipedRef.current = false;
+    miniTouchStartRef.current = t ? { x: t.clientX, y: t.clientY } : null;
+  };
+
+  const handleMiniTouchEnd = (e: React.TouchEvent) => {
+    const start = miniTouchStartRef.current;
+    miniTouchStartRef.current = null;
+    const end = e.changedTouches[0];
+    if (!start || !end) return;
+
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+
+    if (dy < -36 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+      miniSwipedRef.current = true;
+      setFullPlayerOpen(true);
+      return;
+    }
+
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      miniSwipedRef.current = true;
+      if (dx < 0) {
+        playNext(false);
+      } else {
+        playPrev();
+      }
+    }
+  };
 
   const showTimedNotice = (msg: string, ms = 3000) => {
     if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
@@ -150,13 +183,21 @@ export function BottomPlayerBar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={SPRING_PHYSICS}
-            onClick={() => setFullPlayerOpen(true)}
+            onTouchStart={handleMiniTouchStart}
+            onTouchEnd={handleMiniTouchEnd}
+            onClick={() => {
+              if (miniSwipedRef.current) {
+                miniSwipedRef.current = false;
+                return;
+              }
+              setFullPlayerOpen(true);
+            }}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") setFullPlayerOpen(true);
             }}
-            className="fixed bottom-[calc(4.15rem+var(--sab))] left-[max(0.5rem,var(--sal))] right-[max(0.5rem,var(--sar))] z-40 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/88 shadow-2xl backdrop-blur-2xl md:hidden"
+            className="fixed bottom-[calc(4.15rem+var(--sab))] left-[max(0.5rem,var(--sal))] right-[max(0.5rem,var(--sar))] z-40 touch-pan-y overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/88 shadow-2xl backdrop-blur-2xl md:hidden"
           >
             <div className="flex items-center gap-2.5 px-2.5 py-2 min-[360px]:gap-3 min-[360px]:px-3 min-[360px]:py-2.5">
               <motion.div
@@ -533,13 +574,18 @@ export function BottomPlayerBar() {
                 <Volume2 className="h-4 w-4" />
               )}
             </motion.button>
-            <div className="relative hidden h-5 w-20 items-center lg:flex xl:w-24">
-              <div className="h-1 w-full overflow-hidden rounded-full bg-white/15">
+            <div className="group relative hidden h-7 w-20 items-center lg:flex xl:w-24">
+              <div className="h-1 w-full overflow-hidden rounded-full bg-white/15 transition-transform duration-150 group-hover:scale-y-150">
                 <div
-                  className="h-full w-full origin-left rounded-full bg-white"
+                  className="h-full w-full origin-left rounded-full bg-[#F4F6FA] group-hover:bg-[#00E5FF]"
                   style={{ transform: `scaleX(${effectiveVolume / 100})` }}
                 />
               </div>
+              <span
+                aria-hidden="true"
+                style={{ left: `${effectiveVolume}%` }}
+                className="pointer-events-none absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-[#F4F6FA] shadow transition-transform duration-150 group-hover:scale-100"
+              />
               <input
                 type="range"
                 min={0}
@@ -547,7 +593,7 @@ export function BottomPlayerBar() {
                 value={effectiveVolume}
                 aria-label="Âm lượng"
                 onChange={(e) => setVolume(Number(e.target.value))}
-                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                className="absolute inset-0 h-full w-full cursor-pointer touch-none opacity-0"
               />
             </div>
           </div>

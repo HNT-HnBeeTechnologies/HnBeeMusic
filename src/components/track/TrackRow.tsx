@@ -14,7 +14,6 @@ import {
 import type { UnifiedTrack } from "@/lib/audio/types";
 import { formatDuration } from "@/lib/audio/normalize";
 import {
-  BUTTON_MOTION,
   SPRING_PHYSICS,
   getSourceTheme,
 } from "@/lib/ui/source-theme";
@@ -157,58 +156,53 @@ export const TrackRow = memo(function TrackRow({
         </div>
       </div>
 
-      {/* Source Pill (Desktop) */}
-      <div className="hidden shrink-0 sm:block">
+      <div className="hidden shrink-0 lg:block">
         <SourceBadge
           source={track.source}
           resolvedSource={track.resolvedSource}
         />
       </div>
 
-      {/* Actions: Like, Add to Playlist, Add to Queue */}
       <div
         className="relative flex shrink-0 items-center gap-1"
         onClick={(e) => e.stopPropagation()}
       >
-        <motion.button
+        <button
           type="button"
-          {...BUTTON_MOTION}
           onClick={() => toggleLikeTrack(track)}
           aria-label={isLiked ? "Bỏ thích" : "Thích bài hát"}
-          className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8 ${
+          className={`flex h-9 w-9 items-center justify-center rounded-lg transition-[color,background-color,transform] duration-150 hover:scale-110 active:scale-90 sm:h-8 sm:w-8 ${
             isLiked
-              ? "text-emerald-400 hover:bg-emerald-500/10"
+              ? "text-[#00E5FF] hover:bg-[#00E5FF]/10"
               : "text-zinc-500 opacity-75 hover:bg-white/10 hover:text-white group-hover:opacity-100"
           }`}
         >
           <Heart className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`} />
-        </motion.button>
+        </button>
 
-        <motion.button
+        <button
           type="button"
-          {...BUTTON_MOTION}
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Thêm vào Playlist"
           title="Thêm vào Playlist"
-          className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8 ${
+          className={`flex h-9 w-9 items-center justify-center rounded-lg transition-[color,background-color,transform] duration-150 hover:scale-110 active:scale-90 sm:h-8 sm:w-8 ${
             menuOpen
               ? "bg-white/15 text-white"
               : "text-zinc-500 opacity-75 hover:bg-white/10 hover:text-white group-hover:opacity-100"
           }`}
         >
           <FolderPlus className="h-4 w-4" />
-        </motion.button>
+        </button>
 
-        <motion.button
+        <button
           type="button"
-          {...BUTTON_MOTION}
           onClick={() => addToQueue(track)}
           aria-label="Thêm vào hàng đợi"
           title="Thêm vào hàng đợi"
-          className="hidden h-9 w-9 items-center justify-center rounded-lg text-zinc-500 opacity-75 transition-colors hover:bg-white/10 hover:text-white group-hover:opacity-100 min-[360px]:flex sm:h-8 sm:w-8"
+          className="hidden h-9 w-9 items-center justify-center rounded-lg text-zinc-500 opacity-75 transition-[color,background-color,transform] duration-150 hover:scale-110 hover:bg-white/10 hover:text-white active:scale-90 group-hover:opacity-100 min-[360px]:flex sm:h-8 sm:w-8"
         >
           <ListPlus className="h-4 w-4" />
-        </motion.button>
+        </button>
 
         {/* Add to Playlist Glass Popover */}
         {menuOpen && (

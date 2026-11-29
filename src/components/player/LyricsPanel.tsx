@@ -58,11 +58,11 @@ export function LyricsPanel() {
   const [userScrolling, setUserScrolling] = useState(false);
   const [copied, setCopied] = useState(false);
   const activeLineRef = useRef<HTMLButtonElement | null>(null);
-  const swipeStartYRef = useRef<number | null>(null);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+  const drawerSwipeRef = useRef<{ x: number; y: number } | null>(null);
 
   const theme = getSourceTheme(currentTrack?.source);
 
-  // Close Lyrics with Escape key
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -73,14 +73,35 @@ export function LyricsPanel() {
   }, [isOpen, setLyricsOpen]);
 
   const handleHeaderTouchStart = (e: React.TouchEvent) => {
-    swipeStartYRef.current = e.touches[0]?.clientY ?? null;
+    const t = e.touches[0];
+    swipeStartRef.current = t ? { x: t.clientX, y: t.clientY } : null;
   };
 
   const handleHeaderTouchEnd = (e: React.TouchEvent) => {
-    const startY = swipeStartYRef.current;
-    swipeStartYRef.current = null;
-    const endY = e.changedTouches[0]?.clientY;
-    if (startY !== null && typeof endY === "number" && endY - startY > 56) {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    const end = e.changedTouches[0];
+    if (!start || !end) return;
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (dy > 56 && Math.abs(dy) > Math.abs(dx)) {
+      setLyricsOpen(false);
+    }
+  };
+
+  const handleDrawerTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    drawerSwipeRef.current = t ? { x: t.clientX, y: t.clientY } : null;
+  };
+
+  const handleDrawerTouchEnd = (e: React.TouchEvent) => {
+    const start = drawerSwipeRef.current;
+    drawerSwipeRef.current = null;
+    const end = e.changedTouches[0];
+    if (!start || !end) return;
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (dx > 64 && Math.abs(dx) > Math.abs(dy) * 1.3) {
       setLyricsOpen(false);
     }
   };
@@ -161,6 +182,8 @@ export function LyricsPanel() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.36, ease: DRAWER_EASE }}
+            onTouchStart={handleDrawerTouchStart}
+            onTouchEnd={handleDrawerTouchEnd}
             className="hnbee-full-viewport hnbee-overlay-shell relative z-10 flex w-full max-w-md flex-col overflow-hidden border-l border-white/10 bg-zinc-950/94 pb-[calc(6.5rem+var(--sab))] pr-[var(--sar)] shadow-2xl backdrop-blur-3xl"
           >
             {/* Dynamic cover-tinted glow behind drawer */}

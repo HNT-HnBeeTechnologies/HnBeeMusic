@@ -50,7 +50,7 @@ export function ElectronTitleBar() {
     <div
       role="banner"
       aria-label="HnBeeMusic Desktop Title Bar"
-      className="electron-drag fixed inset-x-0 top-0 z-[9990] flex h-9 select-none items-center justify-between border-b border-[#A8B2C1]/10 bg-[#0B0D12]/95 px-3.5 pr-[144px] backdrop-blur-xl"
+      className="electron-drag fixed inset-x-0 top-0 z-[10000] flex h-9 select-none items-center justify-between border-b border-[#A8B2C1]/10 bg-[#0B0D12]/95 px-3.5 pr-[144px] backdrop-blur-xl"
     >
       <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#F4F6FA]">
         <span className="flex h-4 w-4 items-center justify-center rounded-md bg-[#8B5CF6]/20 text-[#00E5FF]">

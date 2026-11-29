@@ -55,7 +55,7 @@ export function FullScreenPlayerModal() {
   const toggleAudioOnlyMode = useSettingsStore((s) => s.toggleAudioOnlyMode);
 
   const theme = getSourceTheme(currentTrack?.source);
-  const swipeStartYRef = useRef<number | null>(null);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -67,14 +67,18 @@ export function FullScreenPlayerModal() {
   }, [isOpen, setFullPlayerOpen]);
 
   const handleHeaderTouchStart = (e: React.TouchEvent) => {
-    swipeStartYRef.current = e.touches[0]?.clientY ?? null;
+    const t = e.touches[0];
+    swipeStartRef.current = t ? { x: t.clientX, y: t.clientY } : null;
   };
 
   const handleHeaderTouchEnd = (e: React.TouchEvent) => {
-    const startY = swipeStartYRef.current;
-    swipeStartYRef.current = null;
-    const endY = e.changedTouches[0]?.clientY;
-    if (startY !== null && typeof endY === "number" && endY - startY > 56) {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    const end = e.changedTouches[0];
+    if (!start || !end) return;
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (dy > 56 && Math.abs(dy) > Math.abs(dx)) {
       setFullPlayerOpen(false);
     }
   };

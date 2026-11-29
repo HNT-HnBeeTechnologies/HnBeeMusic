@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Trash2, X } from "lucide-react";
 import { usePlayerStore } from "@/store/usePlayerStore";
@@ -22,6 +23,33 @@ export function QueueDrawer() {
   const playTrack = usePlayerStore((s) => s.playTrack);
   const removeFromQueue = usePlayerStore((s) => s.removeFromQueue);
   const clearQueue = usePlayerStore((s) => s.clearQueue);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setQueueOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, setQueueOpen]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    swipeStartRef.current = t ? { x: t.clientX, y: t.clientY } : null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    const end = e.changedTouches[0];
+    if (!start || !end) return;
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (dx > 56 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      setQueueOpen(false);
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -41,6 +69,8 @@ export function QueueDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.36, ease: DRAWER_EASE }}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             className="hnbee-full-viewport hnbee-overlay-shell relative z-10 flex w-full max-w-sm flex-col border-l border-white/10 bg-zinc-900/90 pb-[calc(6.5rem+var(--sab))] pr-[var(--sar)] shadow-2xl backdrop-blur-2xl"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-3.5 pl-5 pr-4 pt-[max(1rem,var(--sat))]">

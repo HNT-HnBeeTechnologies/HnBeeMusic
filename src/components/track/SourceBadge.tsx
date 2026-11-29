@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import type { TrackSource } from "@/lib/audio/types";
 
 interface SourceBadgeProps {
@@ -56,7 +57,7 @@ const SOURCE_META: Record<
   },
 };
 
-export function SourceBadge({
+export const SourceBadge = memo(function SourceBadge({
   source,
   resolvedSource,
   compact = false,
@@ -74,7 +75,7 @@ export function SourceBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide ${meta.bgClass} ${meta.colorClass}`}
+      className={`inline-flex shrink-0 select-none items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide ${meta.bgClass} ${meta.colorClass}`}
       title={
         isBridged
           ? `${meta.label} metadata · phát qua ${resolvedSource}`
@@ -90,4 +91,4 @@ export function SourceBadge({
       )}
     </span>
   );
-}
+});

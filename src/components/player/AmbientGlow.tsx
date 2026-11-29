@@ -16,17 +16,18 @@ export function AmbientGlow() {
   return (
     <div
       aria-hidden="true"
+      style={{ contain: "strict" }}
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0B0D12]"
     >
       {thumbnail && (
         <div
-          className="absolute -top-24 left-1/2 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-cover bg-center opacity-30 blur-[120px] transition-all duration-1000"
+          className="absolute -top-24 left-1/2 h-[480px] w-[860px] -translate-x-1/2 transform-gpu rounded-full bg-cover bg-center opacity-30 blur-[120px] transition-opacity duration-1000 will-change-transform"
           style={{ backgroundImage: `url(${thumbnail})` }}
         />
       )}
 
       <div
-        className="absolute -top-32 right-1/4 h-[420px] w-[620px] rounded-full opacity-30 blur-[120px] transition-all duration-1000"
+        className="absolute -top-32 right-1/4 h-[420px] w-[620px] transform-gpu rounded-full opacity-30 blur-[120px] transition-opacity duration-1000 will-change-transform"
         style={{
           background: `radial-gradient(circle, ${
             source ? theme.ambientRadial : "rgba(139, 92, 246, 0.45)"
