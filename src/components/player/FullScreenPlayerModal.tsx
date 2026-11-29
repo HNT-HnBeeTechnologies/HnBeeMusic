@@ -35,7 +35,11 @@ export function FullScreenPlayerModal() {
   const isLoading = usePlayerStore((s) => s.isLoading);
   const isShuffle = usePlayerStore((s) => s.isShuffle);
   const repeatMode = usePlayerStore((s) => s.repeatMode);
-  const likedTracks = usePlayerStore((s) => s.likedTracks);
+  const isLiked = usePlayerStore((s) =>
+    Boolean(
+      s.currentTrack && s.likedTracks.some((t) => t.id === s.currentTrack?.id)
+    )
+  );
 
   const setFullPlayerOpen = usePlayerStore((s) => s.setFullPlayerOpen);
   const togglePlay = usePlayerStore((s) => s.togglePlay);
@@ -50,9 +54,6 @@ export function FullScreenPlayerModal() {
   const audioOnlyMode = useSettingsStore((s) => s.audioOnlyMode);
   const toggleAudioOnlyMode = useSettingsStore((s) => s.toggleAudioOnlyMode);
 
-  const isLiked = currentTrack
-    ? likedTracks.some((t) => t.id === currentTrack.id)
-    : false;
   const theme = getSourceTheme(currentTrack?.source);
   const swipeStartYRef = useRef<number | null>(null);
 

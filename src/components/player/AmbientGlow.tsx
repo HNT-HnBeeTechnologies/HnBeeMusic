@@ -9,28 +9,27 @@ import { getSourceTheme } from "@/lib/ui/source-theme";
  * HNT Electric Cyan (#00E5FF), and artwork-derived bloom.
  */
 export function AmbientGlow() {
-  const currentTrack = usePlayerStore((s) => s.currentTrack);
-  const theme = getSourceTheme(currentTrack?.source);
+  const thumbnail = usePlayerStore((s) => s.currentTrack?.thumbnail);
+  const source = usePlayerStore((s) => s.currentTrack?.source);
+  const theme = getSourceTheme(source);
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0B0D12]"
     >
-      {/* Artwork-derived ambient bloom */}
-      {currentTrack?.thumbnail && (
+      {thumbnail && (
         <div
           className="absolute -top-24 left-1/2 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-cover bg-center opacity-30 blur-[120px] transition-all duration-1000"
-          style={{ backgroundImage: `url(${currentTrack.thumbnail})` }}
+          style={{ backgroundImage: `url(${thumbnail})` }}
         />
       )}
 
-      {/* HNM Neon Violet & active source radial ambient aura */}
       <div
         className="absolute -top-32 right-1/4 h-[420px] w-[620px] rounded-full opacity-30 blur-[120px] transition-all duration-1000"
         style={{
           background: `radial-gradient(circle, ${
-            currentTrack ? theme.ambientRadial : "rgba(139, 92, 246, 0.45)"
+            source ? theme.ambientRadial : "rgba(139, 92, 246, 0.45)"
           } 0%, transparent 70%)`,
         }}
       />

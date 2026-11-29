@@ -119,9 +119,9 @@ function loadWindowState() {
     const raw = fs.readFileSync(getWindowStatePath(), "utf8");
     const state = JSON.parse(raw);
     const width =
-      typeof state.width === "number" && state.width >= 940 ? state.width : 1280;
+      typeof state.width === "number" && state.width >= 760 ? state.width : 1280;
     const height =
-      typeof state.height === "number" && state.height >= 620
+      typeof state.height === "number" && state.height >= 600
         ? state.height
         : 820;
     const isMaximized = Boolean(state.isMaximized);
@@ -299,8 +299,8 @@ function createWindow() {
     y: winState.y,
     width: winState.width,
     height: winState.height,
-    minWidth: 940,
-    minHeight: 620,
+    minWidth: 760,
+    minHeight: 600,
     title: "HnBeeMusic",
     backgroundColor: "#0B0D12",
     icon,
@@ -431,7 +431,7 @@ function createTray() {
           title: "Giới thiệu HnBeeMusic",
           message: "HnBeeMusic Desktop v2.5.1 — Powered by HNT & HNM",
           detail:
-            "Tập đoàn chủ quản: HNG — Hyper Next Generation Group (hng.vn)\nCông nghệ & Hạ tầng: HNT — Hyper Next Technologies (tech.hng.vn)\nÂm nhạc & Nội dung: HNM — Hyper Next Media (media.hng.vn)\nTác giả: Nguyễn Ngọc Hà Nguyên\nHỗ trợ kỹ thuật: support.hnt@hng.vn | dev@hng.vn\n\nCopyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
+            "Tập đoàn chủ quản: HNG — Hyper Next Generation Group\nCông nghệ & Hạ tầng: HNT — Hyper Next Technologies\nÂm nhạc & Nội dung: HNM — Hyper Next Media\nTác giả: Nguyễn Ngọc Hà Nguyên (@_hnguynbee.hng_)\nHỗ trợ kỹ thuật: hnguynbee.hng@gmail.com | hnbeestudio@gmail.com\n\nCopyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
           buttons: ["Đóng"],
         });
       },
@@ -489,7 +489,7 @@ app.whenReady().then(() => {
     copyright:
       "Copyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
     credits:
-      "HnBeeMusic — Powered by HNT (Hyper Next Technologies) & HNM (Hyper Next Media) • hng.vn",
+      "HnBeeMusic — Powered by HNT (Hyper Next Technologies) & HNM (Hyper Next Media) • HNG",
   });
   createWindow();
   createTray();

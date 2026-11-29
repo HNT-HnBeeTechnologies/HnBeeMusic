@@ -49,10 +49,14 @@ export function BottomPlayerBar() {
   const isQueueOpen = usePlayerStore((s) => s.isQueueOpen);
   const isLyricsOpen = usePlayerStore((s) => s.isLyricsOpen);
   const isFullPlayerOpen = usePlayerStore((s) => s.isFullPlayerOpen);
-  const queue = usePlayerStore((s) => s.queue);
+  const queueCount = usePlayerStore((s) => s.queue.length);
   const playbackError = usePlayerStore((s) => s.playbackError);
   const playbackNotice = usePlayerStore((s) => s.playbackNotice);
-  const likedTracks = usePlayerStore((s) => s.likedTracks);
+  const isLiked = usePlayerStore((s) =>
+    Boolean(
+      s.currentTrack && s.likedTracks.some((t) => t.id === s.currentTrack?.id)
+    )
+  );
 
   const togglePlay = usePlayerStore((s) => s.togglePlay);
   const playNext = usePlayerStore((s) => s.playNext);
@@ -103,9 +107,6 @@ export function BottomPlayerBar() {
     );
   };
 
-  const isLiked = currentTrack
-    ? likedTracks.some((t) => t.id === currentTrack.id)
-    : false;
   const effectiveVolume = isMuted ? 0 : volume;
   const theme = getSourceTheme(currentTrack?.source);
   const shouldMarquee = Boolean(currentTrack && currentTrack.title.length > 26);
@@ -511,9 +512,9 @@ export function BottomPlayerBar() {
             }`}
           >
             <ListMusic className="h-4 w-4" />
-            {queue.length > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-zinc-800 px-1 font-mono text-[10px] tabular-nums text-zinc-200 ring-1 ring-white/15">
-                {queue.length}
+            {queueCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0B0D12] px-1 font-mono text-[10px] tabular-nums text-[#F4F6FA] ring-1 ring-[#00E5FF]/35">
+                {queueCount}
               </span>
             )}
           </motion.button>

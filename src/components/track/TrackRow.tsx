@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Check,
@@ -19,11 +19,13 @@ import {
   getSourceTheme,
 } from "@/lib/ui/source-theme";
 import { usePlayerStore } from "@/store/usePlayerStore";
-import { usePlaylistStore } from "@/store/usePlaylistStore";
+import { usePlaylistStore, type UserPlaylist } from "@/store/usePlaylistStore";
 import { SourceBadge } from "./SourceBadge";
 import { TrackThumbnail } from "./TrackThumbnail";
 import { AudioEqualizer } from "./AudioEqualizer";
 import { ArtistLink } from "@/components/artist/ArtistLink";
+
+const EMPTY_PLAYLISTS: UserPlaylist[] = [];
 
 interface TrackRowProps {
   track: UnifiedTrack;
@@ -40,25 +42,32 @@ export const trackRowVariants = {
   },
 };
 
-export function TrackRow({ track, index, contextQueue }: TrackRowProps) {
-  const currentTrack = usePlayerStore((s) => s.currentTrack);
-  const isPlaying = usePlayerStore((s) => s.isPlaying);
-  const likedTracks = usePlayerStore((s) => s.likedTracks);
+export const TrackRow = memo(function TrackRow({
+  track,
+  index,
+  contextQueue,
+}: TrackRowProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [newPlName, setNewPlName] = useState("");
+
+  const isCurrent = usePlayerStore((s) => s.currentTrack?.id === track.id);
+  const isActivePlaying = usePlayerStore(
+    (s) => s.currentTrack?.id === track.id && s.isPlaying
+  );
+  const isLiked = usePlayerStore((s) =>
+    s.likedTracks.some((t) => t.id === track.id)
+  );
   const playTrack = usePlayerStore((s) => s.playTrack);
   const addToQueue = usePlayerStore((s) => s.addToQueue);
   const toggleLikeTrack = usePlayerStore((s) => s.toggleLikeTrack);
 
-  const playlists = usePlaylistStore((s) => s.playlists);
+  const playlists = usePlaylistStore((s) =>
+    menuOpen ? s.playlists : EMPTY_PLAYLISTS
+  );
   const createPlaylist = usePlaylistStore((s) => s.createPlaylist);
   const addTrackToPlaylist = usePlaylistStore((s) => s.addTrackToPlaylist);
   const openCreateModal = usePlaylistStore((s) => s.openCreateModal);
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [newPlName, setNewPlName] = useState("");
-
-  const isCurrent = currentTrack?.id === track.id;
-  const isActivePlaying = isCurrent && isPlaying;
-  const isLiked = likedTracks.some((t) => t.id === track.id);
   const theme = getSourceTheme(track.source);
 
   const handleQuickCreateAndAdd = (e: React.FormEvent) => {
@@ -267,9 +276,9 @@ export function TrackRow({ track, index, contextQueue }: TrackRowProps) {
         )}
       </div>
 
-      <span className="hidden w-11 shrink-0 text-right font-mono text-xs tabular-nums text-zinc-500 min-[340px]:inline">
+      <span className="hidden w-11 shrink-0 text-right font-mono text-xs tabular-nums text-[#A8B2C1]/75 min-[340px]:inline">
         {track.duration > 0 ? formatDuration(track.duration) : "--:--"}
       </span>
     </motion.div>
   );
-}
+});

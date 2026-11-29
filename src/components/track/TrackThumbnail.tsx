@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { Disc3 } from "lucide-react";
 import { getFallbackThumbnail } from "@/lib/audio/normalize";
 
@@ -10,7 +10,7 @@ interface TrackThumbnailProps {
   className?: string;
 }
 
-export function TrackThumbnail({
+export const TrackThumbnail = memo(function TrackThumbnail({
   src,
   alt,
   className = "h-12 w-12 rounded-lg",
@@ -60,9 +60,10 @@ export function TrackThumbnail({
       src={imgSrc}
       alt={alt}
       loading="lazy"
+      decoding="async"
       onLoad={handleLoad}
       onError={handleError}
-      className={`shrink-0 object-cover ring-1 ring-white/10 ${className}`}
+      className={`shrink-0 object-cover ring-1 ring-[#A8B2C1]/15 ${className}`}
     />
   );
-}
+});

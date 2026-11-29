@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Nguyễn Ngọc Hà Nguyên",
-      url: "https://hng.vn",
+      url: "https://hng-hypernextgenerationgroup.vercel.app/",
     },
   ],
   creator: "HNT - Hyper Next Technologies & HNM - Hyper Next Media",

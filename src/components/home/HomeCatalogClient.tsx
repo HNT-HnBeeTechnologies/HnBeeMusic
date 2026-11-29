@@ -136,7 +136,7 @@ export function HomeCatalogClient({
   const currentTrack = usePlayerStore((s) => s.currentTrack);
   const isPlaying = usePlayerStore((s) => s.isPlaying);
   const isShuffle = usePlayerStore((s) => s.isShuffle);
-  const likedTracks = usePlayerStore((s) => s.likedTracks);
+  const likedCount = usePlayerStore((s) => s.likedTracks.length);
   const playTrack = usePlayerStore((s) => s.playTrack);
   const toggleShuffle = usePlayerStore((s) => s.toggleShuffle);
 
@@ -333,10 +333,11 @@ export function HomeCatalogClient({
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-400">
-              HnBee Music • Multi-Source
+            <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#00E5FF]">
+              HnBeeMusic &bull;{" "}
+              <span className="text-[#8B5CF6]">HNT &amp; HNM</span>
             </p>
-            <h1 className="truncate text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="truncate font-display text-2xl font-bold tracking-tight text-[#F4F6FA] sm:text-3xl">
               {greeting}
               {user?.displayName ? `, ${user.displayName.split(" ")[0]}` : ""}
             </h1>
@@ -347,54 +348,54 @@ export function HomeCatalogClient({
         </div>
 
         <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 lg:grid-cols-3 md:gap-3">
-          {/* Tile 1: Liked Songs */}
           <div
-            onClick={() =>
-              likedTracks.length > 0 && playTrack(likedTracks[0], likedTracks)
-            }
+            onClick={() => {
+              const liked = usePlayerStore.getState().likedTracks;
+              if (liked.length > 0) playTrack(liked[0], liked);
+            }}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
-              if ((e.key === "Enter" || e.key === " ") && likedTracks.length > 0) {
+              if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                playTrack(likedTracks[0], likedTracks);
+                const liked = usePlayerStore.getState().likedTracks;
+                if (liked.length > 0) playTrack(liked[0], liked);
               }
             }}
-            className="group relative flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/65 pr-2.5 shadow-lg backdrop-blur-xl transition-colors hover:border-emerald-400/30 hover:bg-zinc-900/90"
+            className="group relative flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-2xl border border-[#A8B2C1]/15 bg-[#12161F]/80 pr-2.5 shadow-lg backdrop-blur-xl transition-colors hover:border-[#8B5CF6]/45 hover:bg-[#171C28]"
           >
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 text-zinc-950 shadow-inner">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-gradient-to-br from-[#8B5CF6] via-[#6366F1] to-[#00E5FF] text-[#0B0D12] shadow-inner">
               <Heart className="h-6 w-6 fill-current" />
             </div>
             <div className="min-w-0 flex-1 py-2">
-              <p className="truncate text-xs font-bold text-white sm:text-sm">
+              <p className="truncate text-xs font-bold text-[#F4F6FA] sm:text-sm">
                 Bài hát đã thích
               </p>
-              <p className="truncate text-[11px] text-zinc-400">
-                {likedTracks.length} bài hát
+              <p className="truncate text-[11px] text-[#A8B2C1]">
+                {likedCount} bài hát
               </p>
             </div>
-            {likedTracks.length > 0 && (
-              <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-400 text-zinc-950 opacity-0 shadow-md transition-opacity group-hover:opacity-100 sm:flex">
+            {likedCount > 0 && (
+              <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#00E5FF] text-[#0B0D12] opacity-0 shadow-md transition-opacity group-hover:opacity-100 sm:flex">
                 <Play className="h-3.5 w-3.5 translate-x-[1px] fill-current" />
               </span>
             )}
           </div>
 
-          {/* Tile 2: Quick Paste Playlist Link */}
           <button
             type="button"
             onClick={focusImportUrlBar}
-            className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.08] pr-2.5 text-left shadow-lg backdrop-blur-xl transition-colors hover:border-emerald-400/40 hover:bg-emerald-500/15"
+            className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl border border-[#00E5FF]/25 bg-[#00E5FF]/[0.07] pr-2.5 text-left shadow-lg backdrop-blur-xl transition-colors hover:border-[#00E5FF]/50 hover:bg-[#00E5FF]/15"
           >
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-emerald-500/20 text-emerald-300">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#00E5FF]/15 text-[#00E5FF]">
               <Link2 className="h-6 w-6" />
             </div>
             <div className="min-w-0 flex-1 py-2">
-              <p className="truncate text-xs font-bold text-emerald-200 sm:text-sm">
+              <p className="truncate text-xs font-bold text-[#F4F6FA] sm:text-sm">
                 Dán link Playlist
               </p>
-              <p className="truncate text-[11px] text-emerald-300/75">
-                Spotify · YT · SC
+              <p className="truncate text-[11px] text-[#00E5FF]/85">
+                7 nền tảng &bull; 1 chạm
               </p>
             </div>
           </button>
@@ -599,7 +600,7 @@ export function HomeCatalogClient({
           </div>
           <Link
             href="/trending"
-            className="shrink-0 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+            className="shrink-0 text-xs font-semibold text-[#00E5FF] transition-colors hover:text-[#F4F6FA]"
           >
             Xem Trending →
           </Link>
@@ -764,7 +765,7 @@ export function HomeCatalogClient({
             <button
               type="button"
               onClick={focusImportUrlBar}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/10 px-3 py-1.5 text-xs font-medium text-[#00E5FF] transition-colors hover:bg-[#00E5FF]/20"
             >
               <ListPlus className="h-3.5 w-3.5" />
               Import URL

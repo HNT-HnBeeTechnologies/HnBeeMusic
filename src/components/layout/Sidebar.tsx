@@ -154,7 +154,7 @@ export function Sidebar() {
         </div>
       </header>
 
-      <aside className="hnbee-desktop-sidebar fixed bottom-[calc(6.75rem+var(--sab))] left-[var(--sal)] top-[var(--sat)] z-30 m-2 hidden w-56 flex-col rounded-2xl border border-white/10 bg-zinc-900/60 p-3.5 shadow-2xl shadow-black/40 backdrop-blur-xl md:flex lg:w-64 lg:p-4">
+      <aside className="hnbee-desktop-sidebar fixed bottom-[calc(6.75rem+var(--sab))] left-[var(--sal)] top-[var(--sat)] z-30 m-2 hidden w-56 flex-col rounded-2xl border border-[#A8B2C1]/15 bg-[#12161F]/75 p-3.5 shadow-2xl shadow-black/50 backdrop-blur-xl md:flex lg:w-64 lg:p-4">
         {/* Brand Logo + API Settings Gear */}
         <div className="mb-4 flex items-center justify-between px-1">
           <Link href="/" aria-label="HnBee Music Home" className="inline-flex">
@@ -231,7 +231,7 @@ export function Sidebar() {
             <button
               type="button"
               onClick={() => openCreateModal()}
-              className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-emerald-400 transition-colors hover:bg-emerald-500/10 hover:text-emerald-300"
+              className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[#00E5FF] transition-colors hover:bg-[#00E5FF]/10 hover:text-[#F4F6FA]"
             >
               + Tạo mới
             </button>
@@ -428,7 +428,7 @@ export function Sidebar() {
         </div>
       </aside>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-white/10 bg-zinc-950/92 pb-[var(--sab)] pl-[var(--sal)] pr-[var(--sar)] backdrop-blur-2xl md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[#A8B2C1]/15 bg-[#0B0D12]/94 pb-[var(--sab)] pl-[var(--sal)] pr-[var(--sar)] backdrop-blur-2xl md:hidden">
         {MOBILE_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active =
@@ -440,7 +440,9 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium transition-colors ${
-                active ? "text-emerald-400" : "text-zinc-500 hover:text-zinc-200"
+                active
+                  ? "text-[#00E5FF]"
+                  : "text-[#A8B2C1]/70 hover:text-[#F4F6FA]"
               }`}
             >
               <Icon className="h-5 w-5" />

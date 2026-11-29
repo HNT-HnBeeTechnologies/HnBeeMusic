@@ -322,8 +322,8 @@ export default function DownloadPage() {
           </strong>
         </p>
         <p className="text-[11px] text-[#A8B2C1]/75">
-          &copy; 2026 Nguyễn Ngọc Hà Nguyên &bull; music.hng.vn &bull;
-          tech.hng.vn &bull; media.hng.vn &bull; support.hnt@hng.vn
+          &copy; 2026 Nguyễn Ngọc Hà Nguyên &bull; hnguynbee.hng@gmail.com
+          &bull; hnbeestudio@gmail.com
         </p>
       </footer>
     </div>
