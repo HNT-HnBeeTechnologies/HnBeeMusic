@@ -75,14 +75,14 @@ export default function RootLayout({
       lang="vi"
       className={`dark ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="hnbee-app-height overflow-x-hidden bg-[#0B0D12] font-sans text-[#F4F6FA] antialiased selection:bg-[#00E5FF]/25 selection:text-[#F4F6FA]">
+      <body className="hnbee-app-height overflow-x-clip bg-[#0B0D12] font-sans text-[#F4F6FA] antialiased selection:bg-[#00E5FF]/25 selection:text-[#F4F6FA]">
         <MotionProvider>
           <ViewportSync />
           <ElectronTitleBar />
           <AmbientGlow />
           <Sidebar />
 
-          <main className="hnbee-main-viewport hnbee-app-height hnbee-scroll-touch w-full flex-1 overflow-x-hidden overflow-y-auto pb-[calc(148px+var(--sab))] pl-[var(--sal)] pr-[var(--sar)] md:pb-[calc(128px+var(--sab))] md:pl-[calc(240px+var(--sal))] lg:pl-[calc(272px+var(--sal))]">
+          <main className="hnbee-main-viewport hnbee-app-height w-full overflow-x-clip pb-[calc(152px+var(--sab))] pl-[var(--sal)] pr-[var(--sar)] md:pb-[calc(132px+var(--sab))] md:pl-[calc(240px+var(--sal))] lg:pl-[calc(272px+var(--sal))]">
             <div className="mx-auto w-full max-w-6xl px-3 py-4 min-[360px]:px-3.5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
               {children}
             </div>

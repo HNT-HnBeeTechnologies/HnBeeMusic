@@ -174,7 +174,7 @@ export function FullScreenPlayerModal() {
             </div>
           </div>
 
-          <div className="hnbee-scroll-touch mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col items-center justify-center overflow-y-auto pb-[max(2rem,var(--sab))] pl-[max(1.25rem,var(--sal))] pr-[max(1.25rem,var(--sar))] pt-2 sm:px-6">
+          <div className="hnbee-scroll-touch mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col items-center justify-center overflow-y-auto overscroll-contain pb-[max(2rem,var(--sab))] pl-[max(1.25rem,var(--sal))] pr-[max(1.25rem,var(--sar))] pt-2 sm:px-6">
             <motion.div
               layoutId="playerArtwork"
               animate={{ scale: isPlaying ? 1.04 : 1 }}

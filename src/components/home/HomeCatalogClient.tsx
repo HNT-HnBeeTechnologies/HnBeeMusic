@@ -328,7 +328,7 @@ export function HomeCatalogClient({
   }, [safeUserPlaylists, curatedPlaylists]);
 
   return (
-    <div className="w-full min-w-0 space-y-7 overflow-x-hidden sm:space-y-8">
+    <div className="w-full min-w-0 space-y-7 overflow-x-clip sm:space-y-8">
       {/* 1. REAL-TIME GREETING + QUICK ACCESS GRID (2 cols Mobile / 3 cols Desktop) */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">

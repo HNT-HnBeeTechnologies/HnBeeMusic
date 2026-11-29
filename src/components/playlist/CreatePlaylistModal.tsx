@@ -168,7 +168,7 @@ export function CreatePlaylistModal() {
 
             <form
               onSubmit={handleSubmit}
-              className="hnbee-scroll-touch space-y-4 overflow-y-auto p-5 pb-[max(1.25rem,var(--sab))] sm:p-6"
+              className="hnbee-scroll-touch space-y-4 overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,var(--sab))] sm:p-6"
             >
               {/* Cover Preview + Basic Info */}
               <div className="flex items-start gap-4">

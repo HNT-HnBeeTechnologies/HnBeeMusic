@@ -50,7 +50,7 @@ const DESKTOP_BENEFITS = [
 
 export default function DownloadPage() {
   return (
-    <div className="w-full min-w-0 space-y-7 overflow-x-hidden sm:space-y-8">
+    <div className="w-full min-w-0 space-y-7 overflow-x-clip sm:space-y-8">
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white"

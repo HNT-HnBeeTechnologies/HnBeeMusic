@@ -105,7 +105,7 @@ export function QueueDrawer() {
               </div>
             </div>
 
-            <div className="hnbee-scroll-touch flex-1 overflow-y-auto p-3">
+            <div className="hnbee-scroll-touch flex-1 overflow-y-auto overscroll-contain p-3">
               {queue.length === 0 ? (
                 <div className="flex h-48 flex-col items-center justify-center text-center text-xs text-zinc-500">
                   <p>Hàng đợi đang trống.</p>

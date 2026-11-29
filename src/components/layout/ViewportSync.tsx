@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePlayerStore } from "@/store/usePlayerStore";
+import { useLyricsStore } from "@/store/useLyricsStore";
+import { useSettingsStore } from "@/store/useSettingsStore";
+import { useAuthStore } from "@/store/useAuthStore";
+import { usePlaylistStore } from "@/store/usePlaylistStore";
 
 type ViewportMode = "fold-narrow" | "mobile" | "tablet-fold" | "desktop";
 
@@ -12,6 +17,41 @@ function getViewportMode(width: number): ViewportMode {
 }
 
 export function ViewportSync() {
+  const hasOpenModal = usePlayerStore(
+    (s) => s.isQueueOpen || s.isLyricsOpen || s.isFullPlayerOpen
+  );
+  const isFullLyrics = useLyricsStore((s) => s.isFullScreenLyrics);
+  const hasSettingsOrAbout = useSettingsStore(
+    (s) => s.isSettingsOpen || s.isAboutOpen
+  );
+  const isAuthOpen = useAuthStore((s) => s.isAuthModalOpen);
+  const isCreatePlaylistOpen = usePlaylistStore((s) => s.isCreateModalOpen);
+
+  const anyOverlayOpen =
+    hasOpenModal ||
+    isFullLyrics ||
+    hasSettingsOrAbout ||
+    isAuthOpen ||
+    isCreatePlaylistOpen;
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (anyOverlayOpen) {
+      document.documentElement.style.overflowY = "hidden";
+    } else {
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.overflowY = "";
+      document.body.style.overflow = "";
+      document.body.style.overflowY = "";
+    }
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.overflowY = "";
+      document.body.style.overflow = "";
+      document.body.style.overflowY = "";
+    };
+  }, [anyOverlayOpen]);
+
   useEffect(() => {
     if (typeof window === "undefined" || typeof document === "undefined") {
       return;

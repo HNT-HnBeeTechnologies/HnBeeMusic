@@ -307,7 +307,7 @@ export function LyricsPanel() {
               onTouchMove={() => {
                 if (lyrics?.synced?.length) setUserScrolling(true);
               }}
-              className="hnbee-scroll-touch relative flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6"
+              className="hnbee-scroll-touch relative flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6"
             >
               {!currentTrack ? (
                 <div className="flex h-60 flex-col items-center justify-center text-center text-xs text-zinc-500">

@@ -122,7 +122,7 @@ export function AboutModal() {
               </motion.button>
             </div>
 
-            <div className="hnbee-scroll-touch relative space-y-6 overflow-y-auto px-5 py-5 pb-[max(1.5rem,var(--sab))] sm:px-6 sm:py-6">
+            <div className="hnbee-scroll-touch relative space-y-6 overflow-y-auto overscroll-contain px-5 py-5 pb-[max(1.5rem,var(--sab))] sm:px-6 sm:py-6">
               {/* Part 1: Brand Story & Mission */}
               <section className="space-y-3">
                 <h2

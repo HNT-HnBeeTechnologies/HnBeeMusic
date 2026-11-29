@@ -236,7 +236,7 @@ export function Sidebar() {
               + Tạo mới
             </button>
           </div>
-          <div className="flex-1 space-y-1.5 overflow-y-auto pr-0.5">
+          <div className="hnbee-scroll-touch flex-1 space-y-1.5 overflow-y-auto overscroll-contain pr-0.5">
             {followedArtists.length > 0 && (
               <div className="mb-3 space-y-1">
                 <p className="px-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">

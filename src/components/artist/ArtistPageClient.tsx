@@ -368,7 +368,7 @@ export function ArtistPageClient({
   }
 
   return (
-    <div className="w-full min-w-0 space-y-8 overflow-x-hidden">
+    <div className="w-full min-w-0 space-y-8 overflow-x-clip">
       {/* ARTIST HERO BANNER */}
       <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/60 p-6 shadow-2xl shadow-black/60 backdrop-blur-2xl sm:p-8">
         {(profile.banner || profile.avatar) && (

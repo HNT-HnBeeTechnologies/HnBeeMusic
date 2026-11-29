@@ -193,7 +193,7 @@ export function ApiSettingsModal() {
             </div>
 
             {/* Body */}
-            <form onSubmit={handleSubmit} className="space-y-4 overflow-y-auto p-6">
+            <form onSubmit={handleSubmit} className="hnbee-scroll-touch space-y-4 overflow-y-auto overscroll-contain p-6">
               {/* Privacy notice */}
               <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs leading-relaxed text-zinc-300">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />

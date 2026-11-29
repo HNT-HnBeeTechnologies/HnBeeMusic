@@ -172,7 +172,7 @@ export function AuthModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={SPRING_PHYSICS}
-            className="hnbee-modal-max-h hnbee-scroll-touch relative z-10 flex w-full max-w-md flex-col overflow-y-auto rounded-3xl border border-white/10 bg-zinc-900/85 shadow-2xl shadow-black/70 backdrop-blur-2xl"
+            className="hnbee-modal-max-h hnbee-scroll-touch relative z-10 flex w-full max-w-md flex-col overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-zinc-900/85 shadow-2xl shadow-black/70 backdrop-blur-2xl"
           >
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-zinc-900/90 px-5 py-3.5 backdrop-blur-xl sm:px-6 sm:py-4">
               <div className="flex items-center gap-3">

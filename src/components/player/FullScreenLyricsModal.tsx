@@ -337,7 +337,7 @@ export function FullScreenLyricsModal() {
                 onTouchMove={() => {
                   if (lyrics?.synced?.length) setUserScrolling(true);
                 }}
-                className="hnbee-scroll-touch flex-1 overflow-y-auto px-2 py-6 sm:px-6 sm:py-8"
+                className="hnbee-scroll-touch flex-1 overflow-y-auto overscroll-contain px-2 py-6 sm:px-6 sm:py-8"
               >
                 {loading ? (
                   <div className="space-y-6 animate-pulse">
