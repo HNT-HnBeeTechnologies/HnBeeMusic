@@ -431,7 +431,7 @@ function createTray() {
           title: "Giới thiệu HnBeeMusic",
           message: "HnBeeMusic Desktop v2.5.1 — Powered by HNT & HNM",
           detail:
-            "Tập đoàn chủ quản: HNG — Hyper Next Generation Group\nCông nghệ & Hạ tầng: HNT — Hyper Next Technologies\nÂm nhạc & Nội dung: HNM — Hyper Next Media\nTác giả: Nguyễn Ngọc Hà Nguyên (@_hnguynbee.hng_)\nHỗ trợ kỹ thuật: hnguynbee.hng@gmail.com | hnbeestudio@gmail.com\n\nCopyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
+            "Tập đoàn chủ quản: HNG — Hyper Next Generation Group (https://hng-hypernextgenerationgroup.vercel.app/#overview)\nCông nghệ & Hạ tầng: HNT — Hyper Next Technologies (https://hnt-ecosystem-hub.vercel.app/)\nÂm nhạc & Nội dung: HNM — Hyper Next Media\nTác giả: Nguyễn Ngọc Hà Nguyên (@_hnguynbee.hng_)\nHỗ trợ kỹ thuật: hnguynbee.hng@gmail.com | hnbeestudio@gmail.com\n\nCopyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
           buttons: ["Đóng"],
         });
       },
@@ -489,7 +489,7 @@ app.whenReady().then(() => {
     copyright:
       "Copyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
     credits:
-      "HnBeeMusic — Powered by HNT (Hyper Next Technologies) & HNM (Hyper Next Media) • HNG",
+      "HnBeeMusic — Powered by HNT (https://hnt-ecosystem-hub.vercel.app/) & HNM • HNG (https://hng-hypernextgenerationgroup.vercel.app/#overview)",
   });
   createWindow();
   createTray();

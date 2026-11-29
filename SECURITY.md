@@ -1,6 +1,6 @@
 # Chính Sách Bảo Mật — HnBeeMusic (Security Policy)
 
-> **HnBeeMusic — Powered by HNT & HNM** *(HNT: Hyper Next Technologies • HNM: Hyper Next Media — thuộc **HNG: Hyper Next Generation Group**)* • Liên hệ bảo mật & hỗ trợ: `dev@hng.vn` / `support.hnt@hng.vn`
+> **HnBeeMusic — Powered by [HNT](https://hnt-ecosystem-hub.vercel.app/) & HNM** *(HNT: [Hyper Next Technologies](https://hnt-ecosystem-hub.vercel.app/) • HNM: Hyper Next Media — thuộc **[HNG: Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/#overview)**)* • Liên hệ bảo mật & hỗ trợ: `hnguynbee.hng@gmail.com` / `hnbeestudio@gmail.com`
 
 Tài liệu này mô tả kiến trúc bảo mật, nguyên tắc bảo vệ khóa bí mật (Secrets) trên kho mã nguồn công khai (`Public Repository`) và quy trình báo cáo lỗ hổng bảo mật cho **HnBee Music**.
 

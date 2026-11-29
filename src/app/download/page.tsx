@@ -307,19 +307,37 @@ export default function DownloadPage() {
         </div>
       </section>
 
-      {/* HNG Ecosystem & Publisher Footer */}
       <footer className="space-y-1.5 rounded-2xl border border-[#A8B2C1]/15 bg-[#0B0D12]/65 px-5 py-4 text-center backdrop-blur-xl">
         <p className="font-display text-xs font-semibold text-[#F4F6FA]">
           HnBeeMusic &mdash; Powered by{" "}
-          <span className="text-[#00E5FF]">HNT</span> &amp;{" "}
-          <span className="text-[#8B5CF6]">HNM</span>
+          <a
+            href="https://hnt-ecosystem-hub.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#00E5FF] underline-offset-2 hover:underline"
+          >
+            HNT
+          </a>{" "}
+          &amp; <span className="text-[#8B5CF6]">HNM</span>
         </p>
         <p className="text-[11px] text-[#A8B2C1]">
-          HNT (Hyper Next Technologies) &bull; HNM (Hyper Next Media) &mdash;
-          thuộc{" "}
-          <strong className="font-semibold text-[#F4F6FA]">
+          <a
+            href="https://hnt-ecosystem-hub.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 transition-colors hover:text-[#00E5FF] hover:underline"
+          >
+            HNT (Hyper Next Technologies)
+          </a>{" "}
+          &bull; HNM (Hyper Next Media) &mdash; thuộc{" "}
+          <a
+            href="https://hng-hypernextgenerationgroup.vercel.app/#overview"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#F4F6FA] underline-offset-2 transition-colors hover:text-[#00E5FF] hover:underline"
+          >
             HNG &mdash; Hyper Next Generation Group
-          </strong>
+          </a>
         </p>
         <p className="text-[11px] text-[#A8B2C1]/75">
           &copy; 2026 Nguyễn Ngọc Hà Nguyên &bull; hnguynbee.hng@gmail.com

@@ -252,19 +252,37 @@ export function AboutModal() {
                 </div>
               </section>
 
-              {/* HNG Ecosystem Brand Footer */}
               <footer className="space-y-1.5 border-t border-[#A8B2C1]/15 pt-4 text-center">
                 <p className="font-display text-xs font-semibold text-[#F4F6FA]">
                   HnBeeMusic &mdash; Powered by{" "}
-                  <span className="text-[#00E5FF]">HNT</span> &amp;{" "}
-                  <span className="text-[#8B5CF6]">HNM</span>
+                  <a
+                    href="https://hnt-ecosystem-hub.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#00E5FF] underline-offset-2 hover:underline"
+                  >
+                    HNT
+                  </a>{" "}
+                  &amp; <span className="text-[#8B5CF6]">HNM</span>
                 </p>
                 <p className="text-[11px] text-[#A8B2C1]">
-                  HNT (Hyper Next Technologies) &bull; HNM (Hyper Next Media)
-                  &mdash; thuộc{" "}
-                  <strong className="font-medium text-[#F4F6FA]">
+                  <a
+                    href="https://hnt-ecosystem-hub.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-2 transition-colors hover:text-[#00E5FF] hover:underline"
+                  >
+                    HNT (Hyper Next Technologies)
+                  </a>{" "}
+                  &bull; HNM (Hyper Next Media) &mdash; thuộc{" "}
+                  <a
+                    href="https://hng-hypernextgenerationgroup.vercel.app/#overview"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#F4F6FA] underline-offset-2 transition-colors hover:text-[#00E5FF] hover:underline"
+                  >
                     HNG (Hyper Next Generation Group)
-                  </strong>
+                  </a>
                 </p>
                 <p className="text-[10px] text-[#A8B2C1]/75">
                   Nguyễn Ngọc Hà Nguyên &bull; hnguynbee.hng@gmail.com &bull;

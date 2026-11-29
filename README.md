@@ -148,11 +148,11 @@ Xem thêm hướng dẫn chi tiết tại [CONTRIBUTING.md](./CONTRIBUTING.md), 
 
 ## Hệ Sinh Thái HNG, Tác Giả & Bản Quyền (HNG Ecosystem & License)
 
-**HnBeeMusic** — Powered by HNT & HNM là sản phẩm thuộc hệ sinh thái [HNG — Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/):
+**HnBeeMusic** — Powered by [HNT](https://hnt-ecosystem-hub.vercel.app/) & HNM là sản phẩm thuộc hệ sinh thái [HNG — Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/#overview):
 
-- **Tập đoàn chủ quản:** [HNG — Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/)
-- **Công nghệ & Hạ tầng (HNT):** [Hyper Next Technologies](https://hng-hypernextgenerationgroup.vercel.app/) — Kiến trúc hệ thống, phát triển phần mềm & giải pháp công nghệ
-- **Âm nhạc & Nội dung (HNM):** [Hyper Next Media](https://hng-hypernextgenerationgroup.vercel.app/) — Sản xuất âm nhạc, truyền thông & nội dung số đa nền tảng
+- **Tập đoàn chủ quản:** [HNG — Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/#overview)
+- **Công nghệ & Hạ tầng (HNT):** [Hyper Next Technologies — HNT Ecosystem Hub](https://hnt-ecosystem-hub.vercel.app/) — Kiến trúc hệ thống, phát triển phần mềm & giải pháp công nghệ
+- **Âm nhạc & Nội dung (HNM):** [Hyper Next Media](https://hng-hypernextgenerationgroup.vercel.app/#overview) — Sản xuất âm nhạc, truyền thông & nội dung số đa nền tảng
 - **Tác giả:** Nguyễn Ngọc Hà Nguyên — `@_hnguynbee.hng_` ([HnguynbeeIT](https://github.com/HnguynbeeIT)) • [Portfolio](https://hanguynbeeit-portfolio.vercel.app/)
 - **Hỗ trợ & Liên hệ kỹ thuật:** `hnguynbee.hng@gmail.com` • `hnbeestudio@gmail.com`
-- **Giấy phép:** Phát hành dưới giấy phép [MIT License](./LICENSE) © 2026 Nguyễn Ngọc Hà Nguyên — [HNG (Hyper Next Generation Group)](https://hng-hypernextgenerationgroup.vercel.app/).
+- **Giấy phép:** Phát hành dưới giấy phép [MIT License](./LICENSE) © 2026 Nguyễn Ngọc Hà Nguyên — [HNG (Hyper Next Generation Group)](https://hng-hypernextgenerationgroup.vercel.app/#overview).

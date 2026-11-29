@@ -1,6 +1,6 @@
 # Contributing to HnBeeMusic
 
-> **HnBeeMusic — Powered by HNT & HNM** *(HNT: Hyper Next Technologies • HNM: Hyper Next Media — thuộc **HNG: Hyper Next Generation Group**)* • Liên hệ kỹ thuật: `dev@hng.vn`
+> **HnBeeMusic — Powered by [HNT](https://hnt-ecosystem-hub.vercel.app/) & HNM** *(HNT: [Hyper Next Technologies](https://hnt-ecosystem-hub.vercel.app/) • HNM: Hyper Next Media — thuộc **[HNG: Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/#overview)**)* • Liên hệ kỹ thuật: `hnguynbee.hng@gmail.com`
 
 Cảm ơn bạn đã quan tâm đóng góp cho **HnBee Music**! Dự án theo đuổi triết lý mã nguồn sạch, dễ mở rộng và tối ưu 60fps.
 

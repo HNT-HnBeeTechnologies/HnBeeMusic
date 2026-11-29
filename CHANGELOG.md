@@ -1,6 +1,6 @@
 # Nhật ký Phát triển & Lịch sử Cập nhật — HnBeeMusic
 
-> **HnBeeMusic — Powered by HNT & HNM** *(HNT: Hyper Next Technologies • HNM: Hyper Next Media — thuộc **HNG: Hyper Next Generation Group**, `hng.vn`)*
+> **HnBeeMusic — Powered by [HNT](https://hnt-ecosystem-hub.vercel.app/) & HNM** *(HNT: [Hyper Next Technologies](https://hnt-ecosystem-hub.vercel.app/) • HNM: Hyper Next Media — thuộc **[HNG: Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/#overview)**)*
 
 Tài liệu này tổng hợp toàn bộ hành trình xây dựng, nâng cấp tính năng và vá lỗi của **HnBee Music** từ phiên bản khởi tạo (`v1.0.0`) đến phiên bản mới nhất (`v2.5.1`).
 
