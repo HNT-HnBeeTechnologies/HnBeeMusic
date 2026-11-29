@@ -1,11 +1,13 @@
 {
+  "id": "/",
   "name": "HnBeeMusic — Powered by HNT & HNM (HNG)",
   "short_name": "HnBeeMusic",
   "description": "Unified multi-source audiophile music streaming for Spotify, YouTube, SoundCloud, Zing MP3, NhacCuaTui, Apple Music & Audius — Powered by HNT (Hyper Next Technologies) & HNM (Hyper Next Media), thuộc HNG (Hyper Next Generation Group).",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#0B0D12",
   "theme_color": "#0B0D12",
   "categories": ["music", "entertainment"],
@@ -14,13 +16,19 @@
       "src": "/icon.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

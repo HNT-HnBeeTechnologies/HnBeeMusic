@@ -153,10 +153,8 @@ async function handleProxy(request: NextRequest, method: "GET" | "HEAD") {
       upstream.headers.get("content-type") ||
       (isGoogleVideo ? "audio/mp4" : "audio/mpeg");
     resHeaders.set("Content-Type", contentType);
-    resHeaders.set(
-      "Accept-Ranges",
-      upstream.headers.get("accept-ranges") || "bytes"
-    );
+    resHeaders.set("Accept-Ranges", "bytes");
+    resHeaders.set("X-Content-Type-Options", "nosniff");
     resHeaders.set("Access-Control-Allow-Origin", "*");
     resHeaders.set(
       "Access-Control-Expose-Headers",

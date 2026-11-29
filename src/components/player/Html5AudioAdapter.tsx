@@ -105,17 +105,59 @@ export const Html5AudioAdapter = forwardRef<
     };
   }, []);
 
-  // iOS Background Keep-Alive: recover playback if iOS auto-pauses when swiping to Home Screen / Lock Screen
   useEffect(() => {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined" || typeof window === "undefined") {
+      return;
+    }
+
+    const recoverForegroundPlayback = () => {
+      const el = audioRef.current;
+      if (!el || !activeRef.current) return;
+
+      hiddenResumeAttemptsRef.current = 0;
+      clearResumeTimers();
+
+      if (!isPlayingRef.current || manualPauseRef.current) return;
+
+      if (el.ended) {
+        onEnded();
+        return;
+      }
+
+      if (!el.paused) {
+        onStateChange({ isPlaying: true, isLoading: false });
+        onPlaying?.();
+        return;
+      }
+
+      if (el.src) {
+        if (el.readyState < 2) {
+          const resumeAt = Number.isFinite(el.currentTime) ? el.currentTime : 0;
+          try {
+            el.load();
+            if (resumeAt > 0.5) el.currentTime = resumeAt;
+          } catch {}
+        }
+        const promise = el.play();
+        if (promise && typeof promise.catch === "function") {
+          promise
+            .then(() => {
+              onStateChange({ isPlaying: true, isLoading: false });
+              onPlaying?.();
+            })
+            .catch(() => {
+              onStateChange({ isPlaying: false, isLoading: false });
+            });
+        }
+      }
+    };
 
     const handleVisibilityChange = () => {
       const el = audioRef.current;
       if (!el) return;
 
       if (document.visibilityState === "visible") {
-        hiddenResumeAttemptsRef.current = 0;
-        clearResumeTimers();
+        recoverForegroundPlayback();
         return;
       }
 
@@ -128,7 +170,6 @@ export const Html5AudioAdapter = forwardRef<
       ) {
         hiddenResumeAttemptsRef.current = 0;
         clearResumeTimers();
-        // Immediate 50ms check + 250ms backup check to counter iOS WebKit auto-pause
         const t1 = setTimeout(() => {
           if (
             activeRef.current &&
@@ -139,7 +180,7 @@ export const Html5AudioAdapter = forwardRef<
           ) {
             void el.play().catch(() => {});
           }
-        }, 50);
+        }, 60);
         const t2 = setTimeout(() => {
           if (
             activeRef.current &&
@@ -150,17 +191,21 @@ export const Html5AudioAdapter = forwardRef<
           ) {
             void el.play().catch(() => {});
           }
-        }, 250);
+        }, 280);
         resumeTimersRef.current.push(t1, t2);
       }
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pageshow", recoverForegroundPlayback);
+    window.addEventListener("focus", recoverForegroundPlayback);
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pageshow", recoverForegroundPlayback);
+      window.removeEventListener("focus", recoverForegroundPlayback);
       clearResumeTimers();
     };
-  }, []);
+  }, [onEnded, onPlaying, onStateChange]);
 
   useImperativeHandle(ref, () => ({
     play: () => {
@@ -276,6 +321,30 @@ export const Html5AudioAdapter = forwardRef<
       }}
       onWaiting={() => {
         if (activeRef.current) onStateChange({ isLoading: true });
+      }}
+      onStalled={() => {
+        const el = audioRef.current;
+        if (
+          !activeRef.current ||
+          !isPlayingRef.current ||
+          manualPauseRef.current ||
+          !el ||
+          el.ended
+        ) {
+          return;
+        }
+        const timer = setTimeout(() => {
+          if (
+            activeRef.current &&
+            isPlayingRef.current &&
+            !manualPauseRef.current &&
+            el.paused &&
+            !el.ended
+          ) {
+            void el.play().catch(() => {});
+          }
+        }, 1200);
+        resumeTimersRef.current.push(timer);
       }}
       onCanPlay={() => {
         if (!activeRef.current) return;

@@ -525,7 +525,40 @@ async function handleAudioProxy(request: NextRequest, method: "GET" | "HEAD") {
   }
 
   try {
-    const resolved = await resolveUpstreamAudio({
+    const cacheKey = hasValidVideoId
+      ? `yt:${videoId}:${cleanSearchTitle(title).toLowerCase()}`
+      : scUrl
+      ? `sc:${scUrl}`
+      : `meta:${title.toLowerCase()}|${artist.toLowerCase()}`;
+
+    const fetchUpstreamForSource = async (resolved: ResolvedAudioSource) => {
+      const upstreamHeaders = new Headers();
+      const clientRange = request.headers.get("range");
+      if (resolved.isGoogleVideo) {
+        upstreamHeaders.set(
+          "Range",
+          buildBoundedGoogleVideoRange(
+            clientRange,
+            resolved.url,
+            resolved.contentLength
+          )
+        );
+      } else if (clientRange && !resolved.isHlsPlaylist) {
+        upstreamHeaders.set("Range", clientRange);
+      }
+      upstreamHeaders.set("User-Agent", resolved.userAgent);
+      upstreamHeaders.set("Accept", "*/*");
+      upstreamHeaders.set("Accept-Encoding", "identity");
+
+      return fetch(resolved.url, {
+        method: method === "HEAD" && resolved.isGoogleVideo ? "GET" : method,
+        headers: upstreamHeaders,
+        redirect: "follow",
+        cache: "no-store",
+      });
+    };
+
+    let resolved = await resolveUpstreamAudio({
       videoId,
       title,
       artist,
@@ -534,38 +567,27 @@ async function handleAudioProxy(request: NextRequest, method: "GET" | "HEAD") {
       scClientId,
     });
 
-    const upstreamHeaders = new Headers();
-    const clientRange = request.headers.get("range");
-    if (resolved.isGoogleVideo) {
-      upstreamHeaders.set(
-        "Range",
-        buildBoundedGoogleVideoRange(
-          clientRange,
-          resolved.url,
-          resolved.contentLength
-        )
-      );
-    } else if (clientRange && !resolved.isHlsPlaylist) {
-      upstreamHeaders.set("Range", clientRange);
-    }
-    upstreamHeaders.set("User-Agent", resolved.userAgent);
-    upstreamHeaders.set("Accept", "*/*");
-    upstreamHeaders.set("Accept-Encoding", "identity");
+    let upstream = await fetchUpstreamForSource(resolved);
 
-    const upstream = await fetch(resolved.url, {
-      method: method === "HEAD" && resolved.isGoogleVideo ? "GET" : method,
-      headers: upstreamHeaders,
-      redirect: "follow",
-      cache: "no-store",
-    });
+    if (
+      (!upstream.ok && upstream.status !== 206) &&
+      (upstream.status === 403 ||
+        upstream.status === 404 ||
+        upstream.status === 410)
+    ) {
+      resolvedAudioCache.delete(cacheKey);
+      resolved = await resolveUpstreamAudio({
+        videoId,
+        title,
+        artist,
+        duration,
+        scUrl,
+        scClientId,
+      });
+      upstream = await fetchUpstreamForSource(resolved);
+    }
 
     if (!upstream.ok && upstream.status !== 206) {
-      // Drop stale cached source on upstream failure
-      const cacheKey = hasValidVideoId
-        ? `yt:${videoId}:${cleanSearchTitle(title).toLowerCase()}`
-        : scUrl
-        ? `sc:${scUrl}`
-        : `meta:${title.toLowerCase()}|${artist.toLowerCase()}`;
       resolvedAudioCache.delete(cacheKey);
 
       return NextResponse.json(
@@ -584,16 +606,14 @@ async function handleAudioProxy(request: NextRequest, method: "GET" | "HEAD") {
     const resHeaders = new Headers();
     const rawUpstreamType = upstream.headers.get("content-type") || "";
     const contentType = resolved.isHlsPlaylist
-      ? "audio/mpegurl"
+      ? "application/vnd.apple.mpegurl"
       : rawUpstreamType.startsWith("audio/")
       ? rawUpstreamType
       : resolved.mimeType;
 
     resHeaders.set("Content-Type", contentType);
-    resHeaders.set(
-      "Accept-Ranges",
-      upstream.headers.get("accept-ranges") || "bytes"
-    );
+    resHeaders.set("Accept-Ranges", "bytes");
+    resHeaders.set("X-Content-Type-Options", "nosniff");
     resHeaders.set("Access-Control-Allow-Origin", "*");
     resHeaders.set(
       "Access-Control-Expose-Headers",

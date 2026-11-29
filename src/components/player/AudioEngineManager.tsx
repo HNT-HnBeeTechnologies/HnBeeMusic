@@ -617,13 +617,19 @@ export function AudioEngineManager() {
 
     const timer = setTimeout(() => {
       if (
+        typeof document !== "undefined" &&
+        document.visibilityState === "hidden"
+      ) {
+        return;
+      }
+      if (
         reqId === playRequestIdRef.current &&
         iosProxyPlayingIdRef.current !== targetTrackId
       ) {
         setPlaybackError(null);
         setIosYtFallbackIds((prev) => new Set(prev).add(targetTrackId));
       }
-    }, 4000);
+    }, 8500);
 
     return () => clearTimeout(timer);
   }, [
@@ -1423,11 +1429,15 @@ export function AudioEngineManager() {
     [setIsLoading, setIsPlaying]
   );
 
-  // Background-safe `onEnded`: on iOS, immediately assign `audio.src = nextTrackProxyUrl` & `audio.play()`
-  // synchronously BEFORE React state commits (NEVER calling `removeAttribute('src')`)
-  // so the next song plays seamlessly even when iPhone is locked!
   const handleEnded = useCallback(() => {
-    if (isIOS && upcomingTrack && repeatMode !== "one") {
+    if (isIOS && repeatMode === "one") {
+      html5Ref.current?.seekTo(0);
+      html5Ref.current?.play();
+      playNext(true);
+      return;
+    }
+
+    if (isIOS && upcomingTrack) {
       const nextYtId =
         upcomingTrack.source === "youtube"
           ? extractYouTubeId(upcomingTrack.sourceUrl)
@@ -1439,11 +1449,7 @@ export function AudioEngineManager() {
         cleanAudioOverrides[upcomingTrack.id]?.url ||
         (isDirectAudioUrl(upcomingTrack.streamUrl)
           ? upcomingTrack.streamUrl!
-          : nextYtId ||
-            upcomingTrack.source === "soundcloud" ||
-            upcomingTrack.resolvedSource === "soundcloud"
-          ? buildAudioProxyUrl(upcomingTrack, nextYtId)
-          : null);
+          : buildAudioProxyUrl(upcomingTrack, nextYtId));
 
       if (preloadedNextUrl) {
         html5Ref.current?.switchStreamNow(preloadedNextUrl);
@@ -1620,15 +1626,20 @@ export function AudioEngineManager() {
           ? extractYouTubeId(currentTrack.streamUrl)
           : null;
 
-      if (ytIdForTrack) {
+      const isBackgroundIOS =
+        typeof document !== "undefined" &&
+        document.visibilityState === "hidden";
+
+      if (!isBackgroundIOS && ytIdForTrack) {
         setPlaybackError(null);
         setIosYtFallbackIds((prev) => new Set(prev).add(currentTrack.id));
         return;
       }
 
       if (
-        currentTrack.source === "soundcloud" ||
-        currentTrack.resolvedSource === "soundcloud"
+        !isBackgroundIOS &&
+        (currentTrack.source === "soundcloud" ||
+          currentTrack.resolvedSource === "soundcloud")
       ) {
         setIosYtFallbackIds((prev) => new Set(prev).add(currentTrack.id));
         return;
