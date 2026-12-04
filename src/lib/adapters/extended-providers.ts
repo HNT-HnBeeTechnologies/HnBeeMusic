@@ -5,6 +5,7 @@ import {
   zingMp3Adapter,
 } from "@/adapters";
 import { parseMusicUrl } from "@/lib/audio/url-parser";
+import { getCuratedFallbackBySource } from "@/lib/adapters/fallback-catalog";
 import type {
   AdapterLyricsResult,
   AudioAdapter,
@@ -534,10 +535,6 @@ function dedupeTracks(list: UnifiedTrack[], limit: number): UnifiedTrack[] {
   return out;
 }
 
-/**
- * Loads live trending / default suggested tracks for extended platforms when the user
- * clicks a platform tab with an empty search query.
- */
 export async function getTrendingTracksBySource(
   source: TrackSource,
   limit: number = 12
@@ -551,12 +548,16 @@ export async function getTrendingTracksBySource(
       if (res.status === "fulfilled") collected.push(...res.value);
     }
     const deduped = dedupeTracks(collected, limit);
-    if (deduped.length > 0) return deduped;
-    return NCT_CURATED_VPOP_FALLBACK.slice(0, limit).map((t) => ({
-      ...t,
-      id: t.id.replace("nhaccuatui:", "zingmp3:"),
-      source: "zingmp3",
-    }));
+    if (deduped.length >= 6) return deduped;
+    const curatedZing = [
+      ...getCuratedFallbackBySource("zingmp3"),
+      ...NCT_CURATED_VPOP_FALLBACK.map((t) => ({
+        ...t,
+        id: t.id.replace("nhaccuatui:", "zingmp3:"),
+        source: "zingmp3" as const,
+      })),
+    ];
+    return dedupeTracks([...deduped, ...curatedZing], limit);
   }
 
   if (source === "nhaccuatui") {
@@ -572,11 +573,14 @@ export async function getTrendingTracksBySource(
     const deduped = dedupeTracks(collected, limit);
     if (deduped.length >= 6) return deduped;
 
-    // Supplement with Zing MP3 live V-Pop hits or curated V-Pop catalog tagged for seamless playback
-    return dedupeTracks([...deduped, ...NCT_CURATED_VPOP_FALLBACK], limit);
+    return dedupeTracks(
+      [...deduped, ...getCuratedFallbackBySource("nhaccuatui"), ...NCT_CURATED_VPOP_FALLBACK],
+      limit
+    );
   }
 
   if (source === "apple_music") {
+    const collected: UnifiedTrack[] = [];
     try {
       const res = await fetch(
         `https://itunes.apple.com/search?term=top+hits&media=music&entity=song&limit=${Math.min(limit, 20)}`,
@@ -598,27 +602,58 @@ export async function getTrendingTracksBySource(
             sourceUrl:
               r.trackViewUrl || `https://music.apple.com/song/${r.trackId}`,
           }));
-        if (tracks.length > 0) return dedupeTracks(tracks, limit);
+        collected.push(...tracks);
       }
     } catch {
-      // Fall back to adapter search below
+      try {
+        const fallbackSearch = await appleMusicProviderAdapter.search(
+          "top hits",
+          limit
+        );
+        collected.push(...fallbackSearch);
+      } catch {
+        // Ignore and use curated fallback below
+      }
     }
-    return appleMusicProviderAdapter.search("top hits", limit);
+    const deduped = dedupeTracks(collected, limit);
+    if (deduped.length >= 6) return deduped;
+    return dedupeTracks(
+      [...deduped, ...getCuratedFallbackBySource("apple_music")],
+      limit
+    );
   }
 
   if (source === "audius") {
-    const trending = await audiusAdapter.getTrending(limit);
-    if (trending.length > 0) {
-      return trending.map((item) =>
-        mapCoreTrackToAppTrack(
-          item,
-          "audius",
-          `/api/providers/audius?action=stream&id=${encodeURIComponent(item.id)}`
-        )
-      );
+    const collected: UnifiedTrack[] = [];
+    try {
+      const trending = await audiusAdapter.getTrending(limit);
+      if (trending.length > 0) {
+        collected.push(
+          ...trending.map((item) =>
+            mapCoreTrackToAppTrack(
+              item,
+              "audius",
+              `/api/providers/audius?action=stream&id=${encodeURIComponent(item.id)}`
+            )
+          )
+        );
+      } else {
+        const searchItems = await audiusProviderAdapter.search(
+          "electronic",
+          limit
+        );
+        collected.push(...searchItems);
+      }
+    } catch {
+      // Ignore and use curated fallback below
     }
-    return audiusProviderAdapter.search("electronic", limit);
+    const deduped = dedupeTracks(collected, limit);
+    if (deduped.length >= 6) return deduped;
+    return dedupeTracks(
+      [...deduped, ...getCuratedFallbackBySource("audius")],
+      limit
+    );
   }
 
-  return [];
+  return getCuratedFallbackBySource(source).slice(0, limit);
 }

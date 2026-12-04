@@ -6,7 +6,10 @@ import {
   sortTracksByRegion,
   type RegionCode,
 } from "@/lib/audio/region";
-import { searchYouTubeWithStatus } from "@/lib/adapters/youtube";
+import {
+  getTrendingYouTube,
+  searchYouTubeWithStatus,
+} from "@/lib/adapters/youtube";
 import { searchSoundCloud } from "@/lib/adapters/soundcloud";
 import { searchSpotify } from "@/lib/adapters/spotify";
 import {
@@ -20,7 +23,10 @@ import {
   enrichArtistsWithTrackSignals,
   searchArtists,
 } from "@/lib/adapters/artist-search";
-import { searchFallbackCatalog } from "@/lib/adapters/fallback-catalog";
+import {
+  getCuratedFallbackBySource,
+  searchFallbackCatalog,
+} from "@/lib/adapters/fallback-catalog";
 
 export const maxDuration = 30;
 
@@ -148,11 +154,139 @@ async function executeSearch(
   };
 }
 
-const runCachedProviderTrending = unstable_cache(
-  async (source: TrackSource) => {
-    return getTrendingTracksBySource(source, 12);
+function mergeUniqueTracks(
+  primary: UnifiedTrack[],
+  secondary: UnifiedTrack[],
+  limit: number
+): UnifiedTrack[] {
+  const seen = new Set<string>();
+  const out: UnifiedTrack[] = [];
+  for (const item of [...primary, ...secondary]) {
+    const key =
+      item.id || `${item.source}:${item.title.toLowerCase()}:${item.artist.toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+const REGION_SPOTIFY_SEED: Record<RegionCode, string> = {
+  VN: "vpop top hits",
+  US: "pop top hits",
+  KR: "kpop top hits",
+  JP: "jpop top hits",
+  ALL: "top hits",
+};
+
+async function fetchDefaultTracksForSource(
+  source: "all" | TrackSource,
+  region: RegionCode,
+  byok?: {
+    youtubeApiKey?: string;
+    spotifyClientId?: string;
+    spotifyClientSecret?: string;
+    soundcloudClientId?: string;
+  }
+): Promise<UnifiedTrack[]> {
+  const ytKey = byok?.youtubeApiKey || process.env.YOUTUBE_API_KEY;
+  const spId = byok?.spotifyClientId || process.env.SPOTIFY_CLIENT_ID;
+  const spSecret =
+    byok?.spotifyClientSecret || process.env.SPOTIFY_CLIENT_SECRET;
+
+  if (
+    source === "zingmp3" ||
+    source === "nhaccuatui" ||
+    source === "apple_music" ||
+    source === "audius"
+  ) {
+    const live = await getTrendingTracksBySource(source, 12);
+    return mergeUniqueTracks(live, getCuratedFallbackBySource(source), 12);
+  }
+
+  if (source === "youtube") {
+    const ytTrending = await getTrendingYouTube(region, ytKey, 10).catch(
+      () => [] as UnifiedTrack[]
+    );
+    return mergeUniqueTracks(
+      ytTrending,
+      getCuratedFallbackBySource("youtube"),
+      12
+    );
+  }
+
+  if (source === "spotify") {
+    const spLive =
+      spId && spSecret
+        ? await searchSpotify(
+            REGION_SPOTIFY_SEED[region] || "top hits",
+            10,
+            { clientId: spId, clientSecret: spSecret },
+            region
+          ).catch(() => [] as UnifiedTrack[])
+        : [];
+    return mergeUniqueTracks(spLive, getCuratedFallbackBySource("spotify"), 12);
+  }
+
+  if (source === "soundcloud") {
+    const scSeed = region === "VN" ? "vpop chill" : "chill electronic";
+    const scLive = await searchSoundCloud(
+      scSeed,
+      10,
+      byok?.soundcloudClientId
+    ).catch(() => [] as UnifiedTrack[]);
+    return mergeUniqueTracks(
+      scLive,
+      getCuratedFallbackBySource("soundcloud"),
+      12
+    );
+  }
+
+  const [ytRes, scRes, zingRes, appleRes, audiusRes] = await Promise.allSettled([
+    getTrendingYouTube(region, ytKey, 3),
+    searchSoundCloud(region === "VN" ? "vpop" : "lofi chill", 2, byok?.soundcloudClientId),
+    getTrendingTracksBySource("zingmp3", 3),
+    getTrendingTracksBySource("apple_music", 3),
+    getTrendingTracksBySource("audius", 3),
+  ]);
+
+  const curatedAll = getCuratedFallbackBySource("all");
+  const buckets: UnifiedTrack[][] = [
+    getCuratedFallbackBySource("spotify").slice(0, 3),
+    ytRes.status === "fulfilled" && ytRes.value.length > 0
+      ? ytRes.value
+      : getCuratedFallbackBySource("youtube").slice(0, 3),
+    zingRes.status === "fulfilled" && zingRes.value.length > 0
+      ? zingRes.value
+      : getCuratedFallbackBySource("zingmp3").slice(0, 3),
+    scRes.status === "fulfilled" && scRes.value.length > 0
+      ? scRes.value
+      : getCuratedFallbackBySource("soundcloud").slice(0, 3),
+    getCuratedFallbackBySource("nhaccuatui").slice(0, 3),
+    appleRes.status === "fulfilled" && appleRes.value.length > 0
+      ? appleRes.value
+      : getCuratedFallbackBySource("apple_music").slice(0, 3),
+    audiusRes.status === "fulfilled" && audiusRes.value.length > 0
+      ? audiusRes.value
+      : getCuratedFallbackBySource("audius").slice(0, 3),
+  ];
+
+  const interleaved: UnifiedTrack[] = [];
+  for (let i = 0; i < 3; i += 1) {
+    for (const bucket of buckets) {
+      if (bucket[i]) interleaved.push(bucket[i]);
+    }
+  }
+
+  return mergeUniqueTracks(interleaved, curatedAll, 21);
+}
+
+const runCachedDefaultTracks = unstable_cache(
+  async (source: "all" | TrackSource, region: RegionCode, _envSig: string) => {
+    return fetchDefaultTracksForSource(source, region);
   },
-  ["hnbee-provider-trending-v2"],
+  ["hnbee-provider-trending-v3"],
   { revalidate: 900 }
 );
 
@@ -205,16 +339,27 @@ export async function GET(request: NextRequest) {
   );
 
   if (!query) {
-    if (
-      source === "zingmp3" ||
-      source === "nhaccuatui" ||
-      source === "apple_music" ||
-      source === "audius"
-    ) {
-      const trendingTracks = await runCachedProviderTrending(source);
+    const envSig = `${Boolean(process.env.YOUTUBE_API_KEY)}:${Boolean(
+      process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET
+    )}`;
+    try {
+      const defaultTracks = hasByok
+        ? await fetchDefaultTracksForSource(source, region, {
+            youtubeApiKey: ytHeader || undefined,
+            spotifyClientId: spIdHeader || undefined,
+            spotifyClientSecret: spSecretHeader || undefined,
+            soundcloudClientId: scClientIdHeader || undefined,
+          })
+        : await runCachedDefaultTracks(source, region, envSig);
+
+      const finalTracks =
+        defaultTracks.length > 0
+          ? defaultTracks
+          : getCuratedFallbackBySource(source);
+
       return NextResponse.json<SearchResponse>(
         {
-          tracks: trendingTracks,
+          tracks: finalTracks,
           artists: [],
           sources: {
             youtube: ytHeader || process.env.YOUTUBE_API_KEY ? "live" : "fallback",
@@ -224,30 +369,36 @@ export async function GET(request: NextRequest) {
               (process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET)
                 ? "live"
                 : "fallback",
-            [source]: trendingTracks.length > 0 ? "live" : "fallback",
+            ...(source !== "all"
+              ? { [source]: finalTracks.length > 0 ? "live" : "fallback" }
+              : {
+                  zingmp3: "live",
+                  nhaccuatui: "live",
+                  apple_music: "live",
+                  audius: "live",
+                }),
           },
-          cached: true,
+          cached: !hasByok,
         },
         {
           headers: {
-            "Cache-Control": "public, s-maxage=900, stale-while-revalidate=3600",
+            "Cache-Control": hasByok
+              ? "private, no-store"
+              : "public, s-maxage=900, stale-while-revalidate=3600",
           },
         }
       );
+    } catch {
+      return NextResponse.json<SearchResponse>({
+        tracks: getCuratedFallbackBySource(source),
+        artists: [],
+        sources: {
+          youtube: "fallback",
+          soundcloud: "fallback",
+          spotify: "fallback",
+        },
+      });
     }
-
-    return NextResponse.json<SearchResponse>({
-      tracks: searchFallbackCatalog("", source),
-      sources: {
-        youtube: ytHeader || process.env.YOUTUBE_API_KEY ? "live" : "fallback",
-        soundcloud: "live",
-        spotify:
-          (spIdHeader && spSecretHeader) ||
-          (process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET)
-            ? "live"
-            : "fallback",
-      },
-    });
   }
 
   try {

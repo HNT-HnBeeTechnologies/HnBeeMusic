@@ -24,7 +24,10 @@ import type {
   TrackSource,
   UnifiedTrack,
 } from "@/lib/audio/types";
-import type { CuratedPlaylist } from "@/lib/adapters/fallback-catalog";
+import {
+  getCuratedFallbackBySource,
+  type CuratedPlaylist,
+} from "@/lib/adapters/fallback-catalog";
 import { ARTIST_REGION_META, type ArtistRegion } from "@/lib/audio/region";
 import { DIRECTORY_ARTISTS } from "@/config/verified-artists";
 import { useRegion } from "@/context/RegionContext";
@@ -63,15 +66,6 @@ const FILTER_TABS: Array<{ id: FilterValue; label: string; dotClass?: string }> 
   { id: "audius", label: "Audius", dotClass: "bg-[#CC0FE0]" },
 ];
 
-const listContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.03,
-    },
-  },
-};
-
 const ARTIST_REGION_TABS: Array<{
   id: ArtistRegion | "ALL";
   flag: string;
@@ -91,13 +85,6 @@ function getTimeGreeting(hour: number): string {
   if (hour >= 14 && hour < 18) return "Chào buổi chiều";
   return "Chào buổi tối";
 }
-
-const EXTENDED_TRENDING_SOURCES = new Set<TrackSource>([
-  "zingmp3",
-  "nhaccuatui",
-  "apple_music",
-  "audius",
-]);
 
 const providerTrendingCache = new Map<string, UnifiedTrack[]>();
 
@@ -148,7 +135,8 @@ export function HomeCatalogClient({
   );
 
   const debouncedQuery = useDebounce(searchQuery, 400);
-  const isSearchActive = debouncedQuery.trim().length > 0;
+  const isSearchActive =
+    searchQuery.trim().length > 0 && debouncedQuery.trim().length > 0;
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   // Live Multi-Source Search against GET /api/search with 400ms debounce
@@ -190,13 +178,13 @@ export function HomeCatalogClient({
     return () => controller.abort();
   }, [debouncedQuery, filter, region, isSearchActive, byokVersion]);
 
-  // Auto-load trending/default tracks when switching to an extended provider tab with empty search
+  const curatedForFilter = useMemo(
+    () => getCuratedFallbackBySource(filter, tracks),
+    [filter, tracks]
+  );
+
   useEffect(() => {
-    if (
-      isSearchActive ||
-      filter === "all" ||
-      !EXTENDED_TRENDING_SOURCES.has(filter)
-    ) {
+    if (isSearchActive) {
       setProviderDefaultTracks(null);
       setLoadingProviderDefaults(false);
       return;
@@ -223,33 +211,50 @@ export function HomeCatalogClient({
       signal: controller.signal,
       headers: getByokHeaders(),
     })
-      .then((res) => res.json())
-      .then((data: SearchResponse) => {
-        const list = Array.isArray(data.tracks) ? data.tracks : [];
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: SearchResponse | null) => {
+        const list = Array.isArray(data?.tracks) ? data.tracks : [];
         if (list.length > 0) {
           providerTrendingCache.set(cacheKey, list);
+          setProviderDefaultTracks(list);
+        } else {
+          setProviderDefaultTracks(null);
         }
-        setProviderDefaultTracks(list);
       })
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "AbortError") return;
-        setProviderDefaultTracks([]);
+        setProviderDefaultTracks(null);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoadingProviderDefaults(false);
       });
 
     return () => controller.abort();
-  }, [filter, region, isSearchActive]);
+  }, [filter, region, isSearchActive, byokVersion]);
 
   const displayedTracks = useMemo(() => {
     if (isSearchActive) return liveResults ?? [];
-    if (filter === "all") return tracks;
-    if (EXTENDED_TRENDING_SOURCES.has(filter)) {
-      return providerDefaultTracks ?? [];
+    const baseTracks =
+      providerDefaultTracks && providerDefaultTracks.length > 0
+        ? providerDefaultTracks
+        : curatedForFilter;
+    const rawQuery = searchQuery.trim().toLowerCase();
+    if (rawQuery.length > 0) {
+      const localMatches = baseTracks.filter(
+        (t) =>
+          t.title.toLowerCase().includes(rawQuery) ||
+          t.artist.toLowerCase().includes(rawQuery)
+      );
+      if (localMatches.length > 0) return localMatches;
     }
-    return tracks.filter((t) => t.source === filter);
-  }, [tracks, filter, isSearchActive, liveResults, providerDefaultTracks]);
+    return baseTracks;
+  }, [
+    isSearchActive,
+    liveResults,
+    providerDefaultTracks,
+    curatedForFilter,
+    searchQuery,
+  ]);
 
   const heroTrack = currentTrack ?? tracks[0];
   const heroTheme = getSourceTheme(heroTrack?.source);
@@ -465,7 +470,7 @@ export function HomeCatalogClient({
           )}
         </div>
 
-        {/* Sleek Smart URL Resolver Bar (Spotify / YouTube / SoundCloud) */}
+        {/* Smart URL Resolver Bar */}
         <UrlResolverBar />
       </section>
 
@@ -595,7 +600,7 @@ export function HomeCatalogClient({
               Gợi ý hôm nay
             </h2>
             <p className="text-xs text-zinc-400">
-              Những bản phối chọn lọc chất lượng cao từ Spotify, YouTube &amp; SoundCloud
+              Những bản phối chọn lọc chất lượng cao từ 7 nền tảng âm nhạc
             </p>
           </div>
           <Link
@@ -750,15 +755,28 @@ export function HomeCatalogClient({
         </div>
       </section>
 
-      {/* 5. MULTI-SOURCE SHOWCASE (7 PLATFORMS) + LIVE SEARCH */}
-      <section className="w-full min-w-0 space-y-4">
-        <div className="flex w-full min-w-0 flex-col gap-3">
+      <section className="w-full min-w-0 space-y-5">
+        <div className="flex w-full min-w-0 flex-col gap-3.5">
           <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
-              <h2 className="text-lg font-bold tracking-tight text-white">
-                Tuyển chọn đa nền tảng
-              </h2>
-              <p className="text-xs text-zinc-400">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-lg font-bold tracking-tight text-[#F4F6FA]">
+                  Tuyển chọn đa nền tảng
+                </h2>
+                {!isSearchActive && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A8B2C1]/15 bg-[#12161F]/80 px-2.5 py-0.5 text-[11px] font-medium text-[#A8B2C1]">
+                    {loadingProviderDefaults ? (
+                      <>
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00E5FF]" />
+                        Đang cập nhật
+                      </>
+                    ) : (
+                      `${displayedTracks.length} bài hát`
+                    )}
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5 text-xs text-[#A8B2C1]">
                 Spotify &bull; YouTube &bull; SoundCloud &bull; Zing MP3 &bull; NhacCuaTui &bull; Apple Music &bull; Audius
               </p>
             </div>
@@ -773,10 +791,9 @@ export function HomeCatalogClient({
           </div>
 
           <div className="flex w-full min-w-0 flex-col gap-3">
-            {/* Live Debounced Search Input */}
             <div className="flex w-full min-w-0 items-center gap-2 sm:max-w-md">
               <div className="relative min-w-0 flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A8B2C1]/70" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -788,20 +805,19 @@ export function HomeCatalogClient({
                     setSearchFocused(true);
                   }}
                   placeholder="Tìm bài hát, nghệ sĩ..."
-                  className="w-full rounded-full border border-white/10 bg-zinc-900/60 py-2.5 pl-10 pr-9 text-base text-white placeholder:text-zinc-500 backdrop-blur-xl focus:border-white/25 focus:outline-none sm:text-xs"
+                  className="w-full rounded-full border border-[#A8B2C1]/15 bg-[#12161F]/80 py-2.5 pl-10 pr-9 text-base text-[#F4F6FA] placeholder:text-[#A8B2C1]/60 backdrop-blur-xl focus:border-[#00E5FF]/45 focus:outline-none sm:text-xs"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Xóa tìm kiếm"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-zinc-500 hover:text-white"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#A8B2C1]/70 hover:text-[#F4F6FA]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 )}
 
-                {/* Instant Search Artist Dropdown (Top 3) */}
                 <AnimatePresence>
                   {searchFocused &&
                     searchQuery.trim().length >= 2 &&
@@ -811,9 +827,9 @@ export function HomeCatalogClient({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 6 }}
                         transition={SPRING_PHYSICS}
-                        className="absolute inset-x-0 top-12 z-40 overflow-hidden rounded-2xl border border-white/15 bg-zinc-900/95 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-2xl"
+                        className="absolute inset-x-0 top-12 z-40 overflow-hidden rounded-2xl border border-[#A8B2C1]/20 bg-[#0B0D12]/95 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-2xl"
                       >
-                        <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                        <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A8B2C1]/70">
                           Gợi ý Nghệ sĩ
                         </p>
                         {liveArtists.slice(0, 3).map((artist) => {
@@ -835,14 +851,14 @@ export function HomeCatalogClient({
                               />
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1">
-                                  <span className="truncate text-xs font-semibold text-white">
+                                  <span className="truncate text-xs font-semibold text-[#F4F6FA]">
                                     {artist.name}
                                   </span>
                                   {artist.verified && (
-                                    <BadgeCheck className="h-3 w-3 shrink-0 text-sky-400" />
+                                    <BadgeCheck className="h-3 w-3 shrink-0 text-[#00E5FF]" />
                                   )}
                                 </div>
-                                <p className="truncate text-[10px] text-zinc-400">
+                                <p className="truncate text-[10px] text-[#A8B2C1]">
                                   {reg.flag} {reg.shortLabel} &bull;{" "}
                                   {artist.language}
                                 </p>
@@ -856,12 +872,11 @@ export function HomeCatalogClient({
               </div>
             </div>
 
-            {/* Source Filter Pills (full-width aligned, zero text caret, unified active pill) */}
             <div className="w-full min-w-0">
               <div
                 role="tablist"
                 aria-label="Lọc theo nền tảng nhạc"
-                className="no-scrollbar inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/10 bg-zinc-900/60 p-1 backdrop-blur-xl"
+                className="no-scrollbar inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-[#A8B2C1]/15 bg-[#12161F]/80 p-1 backdrop-blur-xl"
               >
                 {FILTER_TABS.map((tab) => {
                   const active = filter === tab.id;
@@ -872,17 +887,17 @@ export function HomeCatalogClient({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setFilter(tab.id)}
-                      className={`relative flex shrink-0 select-none items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium caret-transparent transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/30 ${
+                      className={`relative flex shrink-0 select-none items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium caret-transparent transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5FF]/40 ${
                         active
-                          ? "text-white"
-                          : "text-zinc-400 hover:text-zinc-200"
+                          ? "text-[#F4F6FA]"
+                          : "text-[#A8B2C1] hover:text-[#F4F6FA]"
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="activeSourceTab"
                           transition={SPRING_PHYSICS}
-                          className="absolute inset-0 z-0 rounded-full border border-white/20 bg-white/15 shadow-sm"
+                          className="absolute inset-0 z-0 rounded-full border border-[#00E5FF]/35 bg-gradient-to-r from-[#00E5FF]/15 to-[#8B5CF6]/20 shadow-sm"
                         />
                       )}
                       {tab.dotClass && (
@@ -899,7 +914,6 @@ export function HomeCatalogClient({
           </div>
         </div>
 
-        {/* Result Type Tabs when searching */}
         {isSearchActive && (
           <div className="flex flex-wrap items-center gap-2">
             {(
@@ -917,8 +931,8 @@ export function HomeCatalogClient({
                   onClick={() => setResultType(t.id)}
                   className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                     active
-                      ? "bg-white text-zinc-950"
-                      : "border border-white/10 bg-zinc-900/60 text-zinc-400 hover:text-white"
+                      ? "bg-[#00E5FF] text-[#0B0D12]"
+                      : "border border-[#A8B2C1]/15 bg-[#12161F]/80 text-[#A8B2C1] hover:text-[#F4F6FA]"
                   }`}
                 >
                   {t.label}
@@ -928,13 +942,12 @@ export function HomeCatalogClient({
           </div>
         )}
 
-        {/* Skeleton Loader or Artists + Track List */}
-        {searching || loadingProviderDefaults ? (
+        {searching ? (
           <TrackSkeleton count={6} />
         ) : isSearchActive && resultType === "artists" ? (
           liveArtists.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-zinc-900/40 p-10 text-center backdrop-blur-xl">
-              <p className="text-sm font-medium text-zinc-300">
+            <div className="rounded-2xl border border-[#A8B2C1]/15 bg-[#12161F]/65 p-10 text-center backdrop-blur-xl">
+              <p className="text-sm font-medium text-[#F4F6FA]">
                 Không tìm thấy nghệ sĩ cho &ldquo;{debouncedQuery}&rdquo;
               </p>
             </div>
@@ -952,14 +965,14 @@ export function HomeCatalogClient({
               liveArtists.length > 0 && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
-                      <Users className="h-3.5 w-3.5 text-zinc-400" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F4F6FA]">
+                      <Users className="h-3.5 w-3.5 text-[#00E5FF]" />
                       Nghệ sĩ ({liveArtists.length})
                     </span>
                     <button
                       type="button"
                       onClick={() => setResultType("artists")}
-                      className="text-[11px] text-zinc-400 hover:text-white"
+                      className="text-[11px] text-[#A8B2C1] hover:text-[#00E5FF]"
                     >
                       Xem tất cả →
                     </button>
@@ -979,23 +992,20 @@ export function HomeCatalogClient({
             {displayedTracks.length === 0 &&
             isSearchActive &&
             (resultType === "tracks" || liveArtists.length === 0) ? (
-              <div className="rounded-2xl border border-white/10 bg-zinc-900/40 p-10 text-center backdrop-blur-xl">
-                <p className="text-sm font-medium text-zinc-300">
+              <div className="rounded-2xl border border-[#A8B2C1]/15 bg-[#12161F]/65 p-10 text-center backdrop-blur-xl">
+                <p className="text-sm font-medium text-[#F4F6FA]">
                   Không tìm thấy kết quả cho &ldquo;{debouncedQuery}&rdquo;
                 </p>
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="mt-1 text-xs text-[#A8B2C1]">
                   Thử từ khóa khác, chọn nguồn khác hoặc nhập API Key cá nhân
                   trong API Settings.
                 </p>
               </div>
             ) : (
               displayedTracks.length > 0 && (
-                <motion.div
+                <div
                   key={`${filter}-${debouncedQuery}`}
-                  variants={listContainerVariants}
-                  initial="hidden"
-                  animate="visible"
-                  className="space-y-1 rounded-2xl border border-white/10 bg-zinc-900/45 p-2 backdrop-blur-xl"
+                  className="space-y-1 rounded-2xl border border-[#A8B2C1]/15 bg-[#12161F]/65 p-2 shadow-xl shadow-black/30 backdrop-blur-xl"
                 >
                   {displayedTracks.map((track, idx) => (
                     <TrackRow
@@ -1005,7 +1015,7 @@ export function HomeCatalogClient({
                       contextQueue={displayedTracks}
                     />
                   ))}
-                </motion.div>
+                </div>
               )
             )}
           </div>

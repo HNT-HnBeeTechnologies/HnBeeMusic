@@ -1,7 +1,6 @@
 "use client";
 
 import { memo, useState } from "react";
-import { motion } from "framer-motion";
 import {
   Check,
   FolderPlus,
@@ -79,8 +78,7 @@ export const TrackRow = memo(function TrackRow({
   };
 
   return (
-    <motion.div
-      variants={trackRowVariants}
+    <div
       onClick={() => playTrack(track, contextQueue)}
       role="button"
       tabIndex={0}
@@ -92,8 +90,8 @@ export const TrackRow = memo(function TrackRow({
       }}
       className={`group relative flex cursor-pointer items-center gap-2 rounded-xl border px-2 py-2 transition-colors min-[360px]:gap-3 min-[360px]:px-3 sm:gap-3.5 sm:px-3.5 sm:py-2.5 ${
         isCurrent
-          ? "border-white/15 bg-white/[0.07] shadow-lg shadow-black/30 backdrop-blur-md"
-          : "border-transparent bg-transparent hover:border-white/[0.06] hover:bg-white/5"
+          ? "border-[#00E5FF]/30 bg-[#00E5FF]/[0.07] shadow-lg shadow-black/30 backdrop-blur-md"
+          : "border-transparent bg-transparent hover:border-[#A8B2C1]/15 hover:bg-white/[0.04]"
       }`}
     >
       {/* Index or Animated AudioEqualizer */}
@@ -156,7 +154,7 @@ export const TrackRow = memo(function TrackRow({
         </div>
       </div>
 
-      <div className="hidden shrink-0 lg:block">
+      <div className="hidden shrink-0 sm:block">
         <SourceBadge
           source={track.source}
           resolvedSource={track.resolvedSource}
@@ -273,6 +271,6 @@ export const TrackRow = memo(function TrackRow({
       <span className="hidden w-11 shrink-0 text-right font-mono text-xs tabular-nums text-[#A8B2C1]/75 min-[340px]:inline">
         {track.duration > 0 ? formatDuration(track.duration) : "--:--"}
       </span>
-    </motion.div>
+    </div>
   );
 });
