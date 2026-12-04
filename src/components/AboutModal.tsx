@@ -4,7 +4,9 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Cloud,
+  ExternalLink,
   Headphones,
+  HeartHandshake,
   History,
   Monitor,
   Music2,
@@ -42,8 +44,17 @@ const EXPERIENCES = [
 
 const WHATS_NEW = [
   {
-    version: "v2.5.1",
+    version: "v2.6.0",
     badge: "Mới nhất",
+    highlights: [
+      "Hỗ trợ trọn vẹn 7 nền tảng âm nhạc trên trang Nghệ sĩ kèm bộ lọc khớp nghệ sĩ nghiêm ngặt và chống lẫn bài.",
+      "Tối ưu phát nhạc nền & Media Session trên iOS, cuộn trang mượt 60fps, cử chỉ vuốt chạm và tương thích đa thiết bị (PC, Mobile, Tablet, màn hình gập).",
+      "Đồng bộ nhận diện HNG (HNT & HNM) cùng nút Donate hỗ trợ duy trì hạ tầng miễn phí.",
+    ],
+  },
+  {
+    version: "v2.5.1",
+    badge: "Desktop",
     highlights: [
       "Nâng cấp ứng dụng Windows Desktop với thanh tiêu đề liền mạch, điều khiển nhanh ngay trên thanh Taskbar Windows và tự động nhớ kích thước cửa sổ.",
       "Tăng cường bảo mật đăng nhập Google / Facebook trên máy tính qua trình duyệt gốc và tối ưu tốc độ khởi động ứng dụng.",
@@ -105,9 +116,9 @@ export function AboutModal() {
             <div className="relative flex items-center justify-between border-b border-white/10 px-6 py-4">
               <div className="flex items-center gap-2.5">
                 <BrandLogo variant="compact" />
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#00E5FF]/30 bg-[#00E5FF]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#00E5FF]">
                   <Sparkles className="h-3 w-3" />
-                  v2.5.0
+                  v2.6.0
                 </span>
               </div>
 
@@ -233,6 +244,31 @@ export function AboutModal() {
                     Mở →
                   </span>
                 </Link>
+
+                <a
+                  href="https://hng-donate.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/12 p-4 transition-colors hover:border-[#00E5FF]/45 hover:bg-[#8B5CF6]/20"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#8B5CF6]/20 text-[#00E5FF]">
+                      <HeartHandshake className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="font-display text-xs font-bold text-[#F4F6FA]">
+                        Ủng hộ phát triển dự án (Donate)
+                      </p>
+                      <p className="text-[11px] text-[#A8B2C1]">
+                        Đồng hành cùng HNG (HNT &amp; HNM) duy trì máy chủ miễn phí
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#00E5FF]">
+                    Donate
+                    <ExternalLink className="h-3 w-3" />
+                  </span>
+                </a>
 
                 <div className="flex items-start gap-3 rounded-2xl border border-[#A8B2C1]/15 bg-white/[0.03] p-4">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6]">

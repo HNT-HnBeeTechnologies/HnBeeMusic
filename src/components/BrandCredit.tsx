@@ -52,6 +52,15 @@ export function BrandCredit({ className = "" }: BrandCreditProps) {
         </a>{" "}
         <span className="mx-0.5 text-[#A8B2C1]/40">&bull;</span>{" "}
         <a
+          href="https://hng-donate.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#8B5CF6] underline-offset-2 transition-colors hover:text-[#00E5FF] hover:underline"
+        >
+          Donate
+        </a>{" "}
+        <span className="mx-0.5 text-[#A8B2C1]/40">&bull;</span>{" "}
+        <a
           href="https://github.com/HnguynbeeIT"
           target="_blank"
           rel="noopener noreferrer"

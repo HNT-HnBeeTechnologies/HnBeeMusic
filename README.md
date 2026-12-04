@@ -15,7 +15,7 @@
 <br />
 
 <a href="https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe">
-  <img src="https://img.shields.io/badge/Download_for_Windows-v2.5.1_(.exe)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows v2.5.1 (.exe)" />
+  <img src="https://img.shields.io/badge/Download_for_Windows-v2.6.0_(.exe)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows v2.6.0 (.exe)" />
 </a>
 &nbsp;
 <a href="https://hnbeemusic.vercel.app/download">
@@ -24,6 +24,10 @@
 &nbsp;
 <a href="https://hnbeemusic.vercel.app">
   <img src="https://img.shields.io/badge/Open_Web_Player-Live_App-18181B?style=for-the-badge&logo=vercel&logoColor=white" alt="Open Web Player — Live App" />
+</a>
+&nbsp;
+<a href="https://hng-donate.vercel.app/">
+  <img src="https://img.shields.io/badge/Donate-Support_HNG-8B5CF6?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Donate — Support HNG" />
 </a>
 
 </div>
@@ -58,7 +62,7 @@
 ## Hướng Dẫn Cài Đặt Nhanh Trên Từng Thiết Bị (Quick Install)
 
 ### Windows Desktop (`.exe` — Windows 10/11 64-bit)
-1. Nhấn nút **[Download for Windows v2.5.1 (.exe)](https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe)** ở đầu trang (hoặc tải bản chạy ngay [HnBee-Music-Portable.exe](https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Portable.exe)).
+1. Nhấn nút **[Download for Windows v2.6.0 (.exe)](https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe)** ở đầu trang (hoặc tải bản chạy ngay [HnBee-Music-Portable.exe](https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Portable.exe)).
 2. Chạy tệp **`HnBee-Music-Setup.exe`** để cài đặt và tự động tạo lối tắt Desktop & Start Menu.
 3. > **Lưu ý Windows SmartScreen:** Do bộ cài mã nguồn mở đang trong quá trình hoàn tất chứng chỉ ký số EV, nếu Windows hiện hộp thoại xanh *"Windows protected your PC"*, hãy bấm **More info (Thông tin thêm)** → **Run anyway (Vẫn chạy)** để cài đặt bình thường.
 
@@ -154,5 +158,6 @@ Xem thêm hướng dẫn chi tiết tại [CONTRIBUTING.md](./CONTRIBUTING.md), 
 - **Công nghệ & Hạ tầng (HNT):** [Hyper Next Technologies — HNT Ecosystem Hub](https://hnt-ecosystem-hub.vercel.app/) — Kiến trúc hệ thống, phát triển phần mềm & giải pháp công nghệ
 - **Âm nhạc & Nội dung (HNM):** [Hyper Next Media](https://hng-hypernextgenerationgroup.vercel.app/#overview) — Sản xuất âm nhạc, truyền thông & nội dung số đa nền tảng
 - **Tác giả:** Nguyễn Ngọc Hà Nguyên — `@_hnguynbee.hng_` ([HnguynbeeIT](https://github.com/HnguynbeeIT)) • [Portfolio](https://hanguynbeeit-portfolio.vercel.app/)
+- **Ủng hộ dự án (Donate):** [HNG Donate Portal](https://hng-donate.vercel.app/)
 - **Hỗ trợ & Liên hệ kỹ thuật:** `hnguynbee.hng@gmail.com` • `hnbeestudio@gmail.com`
 - **Giấy phép:** Phát hành dưới giấy phép [MIT License](./LICENSE) © 2026 Nguyễn Ngọc Hà Nguyên — [HNG (Hyper Next Generation Group)](https://hng-hypernextgenerationgroup.vercel.app/#overview).

@@ -8,6 +8,7 @@ import {
   Cpu,
   Download,
   ExternalLink,
+  HeartHandshake,
   Keyboard,
   Layers,
   Monitor,
@@ -75,7 +76,7 @@ export default function DownloadPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00E5FF]/35 bg-[#00E5FF]/10 px-3 py-1 text-xs font-semibold text-[#00E5FF]">
                 <Sparkles className="h-3.5 w-3.5" />
-                Phiên bản mới nhất v2.5.1
+                Phiên bản mới nhất v2.6.0
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A8B2C1]/20 bg-white/5 px-3 py-1 font-mono text-[11px] text-[#A8B2C1]">
                 <Monitor className="h-3.5 w-3.5 text-[#00E5FF]" />
@@ -113,12 +114,24 @@ export default function DownloadPage() {
               <motion.a
                 href={WINDOWS_PORTABLE_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 {...BUTTON_MOTION}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-xs font-semibold text-zinc-200 backdrop-blur-md hover:bg-white/15 hover:text-white"
               >
                 <span>Tải bản Portable (Chạy ngay)</span>
                 <ExternalLink className="h-3.5 w-3.5" />
+              </motion.a>
+
+              <motion.a
+                href="https://hng-donate.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                {...BUTTON_MOTION}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-5 py-3 text-xs font-semibold text-[#F4F6FA] backdrop-blur-md transition-colors hover:border-[#00E5FF]/50 hover:bg-[#8B5CF6]/25"
+              >
+                <HeartHandshake className="h-4 w-4 text-[#00E5FF]" />
+                <span>Donate ủng hộ HNG</span>
+                <ExternalLink className="h-3.5 w-3.5 text-[#A8B2C1]" />
               </motion.a>
             </div>
           </div>
@@ -133,7 +146,7 @@ export default function DownloadPage() {
               </p>
               <p className="flex items-center gap-2">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                <span>Phiên bản: v2.5.1 (x64)</span>
+                <span>Phiên bản: v2.6.0 (x64)</span>
               </p>
               <p className="flex items-center gap-2">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -340,8 +353,16 @@ export default function DownloadPage() {
           </a>
         </p>
         <p className="text-[11px] text-[#A8B2C1]/75">
-          &copy; 2026 Nguyễn Ngọc Hà Nguyên &bull; hnguynbee.hng@gmail.com
-          &bull; hnbeestudio@gmail.com
+          &copy; 2026 Nguyễn Ngọc Hà Nguyên &bull;{" "}
+          <a
+            href="https://hng-donate.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#8B5CF6] underline-offset-2 transition-colors hover:text-[#00E5FF] hover:underline"
+          >
+            Donate
+          </a>{" "}
+          &bull; hnguynbee.hng@gmail.com &bull; hnbeestudio@gmail.com
         </p>
       </footer>
     </div>

@@ -2,7 +2,23 @@
 
 > **HnBeeMusic — Powered by [HNT](https://hnt-ecosystem-hub.vercel.app/) & HNM** *(HNT: [Hyper Next Technologies](https://hnt-ecosystem-hub.vercel.app/) • HNM: Hyper Next Media — thuộc **[HNG: Hyper Next Generation Group](https://hng-hypernextgenerationgroup.vercel.app/#overview)**)*
 
-Tài liệu này tổng hợp toàn bộ hành trình xây dựng, nâng cấp tính năng và vá lỗi của **HnBee Music** từ phiên bản khởi tạo (`v1.0.0`) đến phiên bản mới nhất (`v2.5.1`).
+Tài liệu này tổng hợp toàn bộ hành trình xây dựng, nâng cấp tính năng và vá lỗi của **HnBee Music** từ phiên bản khởi tạo (`v1.0.0`) đến phiên bản mới nhất (`v2.6.0`).
+
+---
+
+## [v2.6.0] — 2026-12-05 — 7 Nền Tảng Nghệ Sĩ, Phát Nền iOS, Cuộn 60fps & Donate HNG
+
+### Tính năng & Nâng cấp chính
+- **Trang Nghệ sĩ đa nền tảng & Bộ lọc khớp nghiêm ngặt (`src/lib/audio/artist-matcher.ts`, `ArtistPageClient.tsx`)**:
+  - Hỗ trợ đủ 7 nền tảng (**Spotify**, **YouTube**, **SoundCloud**, **Zing MP3**, **NhacCuaTui**, **Apple Music**, **Audius**) trên header, liên kết ngoài và bộ lọc 8 tab.
+  - Chuẩn hóa bộ lọc khớp nghệ sĩ theo ranh giới từ (`isTrackByArtist`) loại bỏ triệt để tình trạng lẫn bài từ nghệ sĩ khác.
+- **Ổn định phát nhạc nền iOS & Media Session (`Html5AudioAdapter.tsx`, `AudioEngineManager.tsx`, `useMediaSession.ts`, `/api/audio-proxy`)**:
+  - Duy trì 1 phiên `<audio>` duy nhất xuyên suốt phiên, tự động phục hồi khi quay lại foreground (`visibilitychange` / `pageshow` / `focus`), giữ nguyên handler `navigator.mediaSession` khi đổi bài và tự làm mới URL upstream hết hạn (`206 Partial Content`).
+- **Tối ưu đa thiết bị, cuộn trang & hiệu năng 60fps (`ViewportSync.tsx`, `TrackRow.tsx`, `globals.css`)**:
+  - Chuẩn hóa kiến trúc 1 vùng cuộn dọc duy nhất (`overflow-x: clip`), tương thích từ iOS cũ đến mới nhất, điện thoại gập (`280px–900px+`), iPad/Tablet và Windows Desktop (`minWidth: 760px`).
+  - Cắt giảm re-render thừa với `React.memo` và selector nguyên tử trên `TrackRow`, `TrackThumbnail`, `SourceBadge` và `AmbientGlow`.
+- **Liên kết Hệ sinh thái & Donate HNG**:
+  - Đồng bộ liên kết tổng quan **HNG**, **HNT Ecosystem Hub** và nút **Donate** (`https://hng-donate.vercel.app/`) trên Web, Desktop và tài liệu dự án.
 
 ---
 

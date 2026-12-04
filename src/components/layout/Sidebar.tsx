@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import {
   Compass,
   Flame,
+  HeartHandshake,
   Home,
   Info,
   Library,
@@ -416,14 +417,25 @@ export function Sidebar() {
               Tải bản PC (.exe)
             </Link>
           )}
-          <button
-            type="button"
-            onClick={() => setAboutOpen(true)}
-            className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#A8B2C1]/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-[#A8B2C1] transition-colors hover:bg-white/10 hover:text-[#F4F6FA]"
-          >
-            <Info className="h-3.5 w-3.5 text-[#8B5CF6]" />
-            Giới thiệu HnBeeMusic
-          </button>
+          <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+            <a
+              href="https://hng-donate.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-2.5 py-1.5 text-[11px] font-semibold text-[#F4F6FA] transition-colors hover:border-[#00E5FF]/45 hover:bg-[#8B5CF6]/25"
+            >
+              <HeartHandshake className="h-3.5 w-3.5 shrink-0 text-[#00E5FF]" />
+              Donate
+            </a>
+            <button
+              type="button"
+              onClick={() => setAboutOpen(true)}
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#A8B2C1]/15 bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-[#A8B2C1] transition-colors hover:bg-white/10 hover:text-[#F4F6FA]"
+            >
+              <Info className="h-3.5 w-3.5 shrink-0 text-[#8B5CF6]" />
+              Giới thiệu
+            </button>
+          </div>
           <BrandCredit className="mt-2 text-center" />
         </div>
       </aside>

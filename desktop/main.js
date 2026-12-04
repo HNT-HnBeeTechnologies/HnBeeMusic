@@ -424,14 +424,18 @@ function createTray() {
     },
     { type: "separator" },
     {
+      label: "Ủng hộ dự án (Donate)",
+      click: () => shell.openExternal("https://hng-donate.vercel.app/"),
+    },
+    {
       label: "Giới thiệu HnBeeMusic",
       click: () => {
         dialog.showMessageBox(mainWindow || undefined, {
           type: "info",
           title: "Giới thiệu HnBeeMusic",
-          message: "HnBeeMusic Desktop v2.5.1 — Powered by HNT & HNM",
+          message: "HnBeeMusic Desktop v2.6.0 — Powered by HNT & HNM",
           detail:
-            "Tập đoàn chủ quản: HNG — Hyper Next Generation Group (https://hng-hypernextgenerationgroup.vercel.app/#overview)\nCông nghệ & Hạ tầng: HNT — Hyper Next Technologies (https://hnt-ecosystem-hub.vercel.app/)\nÂm nhạc & Nội dung: HNM — Hyper Next Media\nTác giả: Nguyễn Ngọc Hà Nguyên (@_hnguynbee.hng_)\nHỗ trợ kỹ thuật: hnguynbee.hng@gmail.com | hnbeestudio@gmail.com\n\nCopyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
+            "Tập đoàn chủ quản: HNG — Hyper Next Generation Group (https://hng-hypernextgenerationgroup.vercel.app/#overview)\nCông nghệ & Hạ tầng: HNT — Hyper Next Technologies (https://hnt-ecosystem-hub.vercel.app/)\nÂm nhạc & Nội dung: HNM — Hyper Next Media\nỦng hộ dự án (Donate): https://hng-donate.vercel.app/\nTác giả: Nguyễn Ngọc Hà Nguyên (@_hnguynbee.hng_)\nHỗ trợ kỹ thuật: hnguynbee.hng@gmail.com | hnbeestudio@gmail.com\n\nCopyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
           buttons: ["Đóng"],
         });
       },
@@ -485,7 +489,7 @@ ipcMain.on("hnbee:open-oauth", (_event, provider) => {
 app.whenReady().then(() => {
   app.setAboutPanelOptions({
     applicationName: "HnBeeMusic",
-    applicationVersion: "2.5.1",
+    applicationVersion: "2.6.0",
     copyright:
       "Copyright © 2026 Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
     credits:
