@@ -1,7 +1,7 @@
 {
   "name": "hnbee-music-desktop",
   "version": "2.6.0",
-  "description": "HnBee Music Desktop App for Windows (Multi-Source Audiophile Streaming)",
+  "description": "HnBee Music Desktop App for Windows (Spotify, YouTube, SoundCloud, Zing MP3, NhacCuaTui, Apple Music & Audius)",
   "main": "main.js",
   "author": "Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
   "license": "MIT",

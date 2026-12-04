@@ -33,7 +33,7 @@ export default function LibraryPage() {
             Thư viện cá nhân
           </h1>
           <p className="text-sm text-zinc-400">
-            Quản lý Playlist đa nguồn (Spotify + YouTube + SoundCloud), bài hát
+            Quản lý Playlist đa nguồn (7 nền tảng âm nhạc), bài hát
             đã thích và hàng đợi — tự động đồng bộ Server.
           </p>
         </div>
@@ -69,7 +69,7 @@ export default function LibraryPage() {
               </p>
               <p className="text-xs text-zinc-400">
                 Tạo playlist mới hoặc dán trực tiếp link playlist công khai từ
-                Spotify, YouTube, SoundCloud để lưu và nghe mọi lúc!
+                Spotify, YouTube, SoundCloud, Zing MP3, NhacCuaTui, Apple Music, Audius để lưu và nghe mọi lúc!
               </p>
             </div>
             <motion.button

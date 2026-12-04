@@ -397,7 +397,7 @@ export function BottomPlayerBar() {
                   Sẵn sàng phát nhạc
                 </p>
                 <p className="text-xs text-zinc-500">
-                  Chọn bài hoặc dán link Spotify, YouTube, SoundCloud
+                  Chọn bài hoặc dán link từ 7 nền tảng âm nhạc
                 </p>
               </div>
             </div>

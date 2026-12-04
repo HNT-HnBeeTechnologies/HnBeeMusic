@@ -144,9 +144,13 @@ export function AboutModal() {
                 </h2>
                 <p className="text-sm leading-relaxed text-zinc-300">
                   Nơi mọi giai điệu yêu thích của bạn từ{" "}
-                  <span className="font-medium text-emerald-400">Spotify</span>,{" "}
-                  <span className="font-medium text-rose-400">YouTube</span> và{" "}
-                  <span className="font-medium text-orange-400">SoundCloud</span>{" "}
+                  <span className="font-medium text-[#1DB954]">Spotify</span>,{" "}
+                  <span className="font-medium text-[#FF4D4D]">YouTube</span>,{" "}
+                  <span className="font-medium text-[#FF5500]">SoundCloud</span>,{" "}
+                  <span className="font-medium text-[#8B5CF6]">Zing MP3</span>,{" "}
+                  <span className="font-medium text-[#0EA5E9]">NhacCuaTui</span>,{" "}
+                  <span className="font-medium text-[#FA243C]">Apple Music</span> và{" "}
+                  <span className="font-medium text-[#CC0FE0]">Audius</span>{" "}
                   hội tụ về một không gian nghe nhạc liền mạch, tinh gọn, không
                   bị gián đoạn bởi quảng cáo và luôn đồng hành cùng bạn mọi lúc
                   mọi nơi.

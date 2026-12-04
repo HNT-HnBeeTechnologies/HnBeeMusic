@@ -4,7 +4,7 @@
 
 # HnBee Music
 
-**Unified Multi-Source Audiophile Music Streaming — Hợp nhất Spotify, YouTube, SoundCloud, Zing MP3, NhacCuaTui & Apple Music trong một không gian Glassmorphism 60fps.**
+**Unified Multi-Source Audiophile Music Streaming — Hợp nhất Spotify, YouTube, SoundCloud, Zing MP3, NhacCuaTui, Apple Music & Audius trong một không gian Glassmorphism 60fps.**
 
 [![MIT License](https://img.shields.io/badge/License-MIT-10B981.svg)](./LICENSE)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15_App_Router-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)

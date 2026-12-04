@@ -74,7 +74,7 @@ export function CreatePlaylistModal() {
           type: "error",
           message:
             data.error ||
-            "Không thể quét bài hát từ link này. Hỗ trợ Spotify, YouTube & SoundCloud.",
+            "Không thể quét bài hát từ link này. Hỗ trợ Spotify, YouTube, SoundCloud, Zing MP3, NhacCuaTui, Apple Music & Audius.",
         });
         return;
       }
@@ -229,13 +229,13 @@ export function CreatePlaylistModal() {
                 />
               </div>
 
-              {/* Quick Import from Spotify / YouTube / SoundCloud Link */}
+              {/* Quick Import from Link */}
               <div className="space-y-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
                 <label className="flex items-center gap-1.5 text-xs font-semibold text-zinc-200">
                   <Link2 className="h-3.5 w-3.5 text-emerald-400" />
                   Import nhanh từ Link{" "}
                   <span className="font-normal text-zinc-500">
-                    (Spotify, YouTube, SoundCloud)
+                    (7 nền tảng)
                   </span>
                 </label>
                 <div className="flex items-center gap-2">
