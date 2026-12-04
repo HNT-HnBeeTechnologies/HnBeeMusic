@@ -45,7 +45,9 @@
     ],
     "win": {
       "icon": "assets/icon.png",
-      "publisherName": "HNT - Hyper Next Technologies (HNG)",
+      "signtoolOptions": {
+        "publisherName": "HNT - Hyper Next Technologies (HNG)"
+      },
       "target": [
         {
           "target": "nsis",
