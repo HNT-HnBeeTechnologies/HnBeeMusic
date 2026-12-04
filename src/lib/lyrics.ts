@@ -107,7 +107,7 @@ export async function fetchLyrics(params: {
 
     const res = await fetch(getUrl.toString(), {
       headers: {
-        "User-Agent": "HnBeeMusic/1.0 (https://github.com/HnguynbeeIT/HnBeeMusic)",
+        "User-Agent": "HnBeeMusic/1.0 (https://github.com/HNT-HnBeeTechnologies/HnBeeMusic)",
       },
       next: { revalidate: 86400 },
     });
@@ -138,7 +138,7 @@ export async function fetchLyrics(params: {
       const searchRes = await fetch(searchUrl.toString(), {
         headers: {
           "User-Agent":
-            "HnBeeMusic/1.0 (https://github.com/HnguynbeeIT/HnBeeMusic)",
+            "HnBeeMusic/1.0 (https://github.com/HNT-HnBeeTechnologies/HnBeeMusic)",
         },
         next: { revalidate: 86400 },
       });

@@ -5,6 +5,11 @@
   "main": "main.js",
   "author": "Nguyễn Ngọc Hà Nguyên — HNG (Hyper Next Generation Group)",
   "license": "MIT",
+  "homepage": "https://github.com/HNT-HnBeeTechnologies/HnBeeMusic",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HNT-HnBeeTechnologies/HnBeeMusic.git"
+  },
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win --x64 --publish never",

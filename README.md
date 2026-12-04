@@ -10,11 +10,11 @@
 [![Next.js 15](https://img.shields.io/badge/Next.js-15_App_Router-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5_Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Electron Desktop](https://img.shields.io/badge/Electron-Desktop_(.exe)-47848F?logo=electron&logoColor=white)](https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest)
+[![Electron Desktop](https://img.shields.io/badge/Electron-Desktop_(.exe)-47848F?logo=electron&logoColor=white)](https://github.com/HNT-HnBeeTechnologies/HnBeeMusic/releases/latest)
 
 <br />
 
-<a href="https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe">
+<a href="https://github.com/HNT-HnBeeTechnologies/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe">
   <img src="https://img.shields.io/badge/Download_for_Windows-v2.6.0_(.exe)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows v2.6.0 (.exe)" />
 </a>
 &nbsp;
@@ -62,7 +62,7 @@
 ## Hướng Dẫn Cài Đặt Nhanh Trên Từng Thiết Bị (Quick Install)
 
 ### Windows Desktop (`.exe` — Windows 10/11 64-bit)
-1. Nhấn nút **[Download for Windows v2.6.0 (.exe)](https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe)** ở đầu trang (hoặc tải bản chạy ngay [HnBee-Music-Portable.exe](https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Portable.exe)).
+1. Nhấn nút **[Download for Windows v2.6.0 (.exe)](https://github.com/HNT-HnBeeTechnologies/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe)** ở đầu trang (hoặc tải bản chạy ngay [HnBee-Music-Portable.exe](https://github.com/HNT-HnBeeTechnologies/HnBeeMusic/releases/latest/download/HnBee-Music-Portable.exe)).
 2. Chạy tệp **`HnBee-Music-Setup.exe`** để cài đặt và tự động tạo lối tắt Desktop & Start Menu.
 3. > **Lưu ý Windows SmartScreen:** Do bộ cài mã nguồn mở đang trong quá trình hoàn tất chứng chỉ ký số EV, nếu Windows hiện hộp thoại xanh *"Windows protected your PC"*, hãy bấm **More info (Thông tin thêm)** → **Run anyway (Vẫn chạy)** để cài đặt bình thường.
 
@@ -105,7 +105,7 @@ Yêu cầu: **Node.js 20+** và **npm**.
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/HnguynbeeIT/HnBeeMusic.git
+git clone https://github.com/HNT-HnBeeTechnologies/HnBeeMusic.git
 cd HnBeeMusic
 
 # 2. Cài đặt dependencies

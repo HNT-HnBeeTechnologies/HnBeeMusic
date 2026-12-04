@@ -36,4 +36,4 @@ Nếu bất kỳ khóa API hoặc token nào bị lộ ngoài ý muốn:
 
 Nếu bạn phát hiện bất kỳ lỗ hổng bảo mật nào trong HnBee Music (Web hoặc Desktop):
 - **Không** mở Public Issue công khai chi tiết khai thác.
-- Hãy sử dụng tính năng **GitHub Security Advisories (Private Vulnerability Reporting)** tại kho lưu trữ `HnguynbeeIT/HnBeeMusic` hoặc liên hệ trực tiếp quản trị viên dự án để xử lý và phát hành bản vá khẩn cấp.
+- Hãy sử dụng tính năng **GitHub Security Advisories (Private Vulnerability Reporting)** tại kho lưu trữ `HNT-HnBeeTechnologies/HnBeeMusic` hoặc liên hệ trực tiếp quản trị viên dự án để xử lý và phát hành bản vá khẩn cấp.

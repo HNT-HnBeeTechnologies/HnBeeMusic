@@ -21,9 +21,9 @@ import { BUTTON_MOTION } from "@/lib/ui/source-theme";
 import { BrandLogo } from "@/components/BrandLogo";
 
 const WINDOWS_SETUP_URL =
-  "https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe";
+  "https://github.com/HNT-HnBeeTechnologies/HnBeeMusic/releases/latest/download/HnBee-Music-Setup.exe";
 const WINDOWS_PORTABLE_URL =
-  "https://github.com/HnguynbeeIT/HnBeeMusic/releases/latest/download/HnBee-Music-Portable.exe";
+  "https://github.com/HNT-HnBeeTechnologies/HnBeeMusic/releases/latest/download/HnBee-Music-Portable.exe";
 
 const DESKTOP_BENEFITS = [
   {
